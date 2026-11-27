@@ -7,3 +7,4 @@ python-multipart
 openpyxl
 pandas
 requests
+reportlab

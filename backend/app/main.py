@@ -1,14 +1,24 @@
+import os
+import threading
+import time
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .database import Base, engine
+from .database import Base, engine, SessionLocal
 from .routers import catalog, inventory, pos, customers, reports
+from .routers.catalog import sync_gst_policies_from_feed
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="Pet Retail POS API")
 
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -24,12 +34,6 @@ app.include_router(reports.router)
 def health_check():
     return {"status": "Pet POS API running"}
 
-
-import threading
-import time
-from .database import SessionLocal
-from .routers.catalog import sync_gst_policies_from_feed
-
 def _gst_policy_auto_sync_loop():
     while True:
         db = SessionLocal()
@@ -39,7 +43,7 @@ def _gst_policy_auto_sync_loop():
             print(f"[GST Auto-Sync] Warning: {e}")
         finally:
             db.close()
-        time.sleep(86400)  # Re-sync every 24 hours automatically
+        time.sleep(86400)
 
 @app.on_event("startup")
 def start_gst_policy_sync():
