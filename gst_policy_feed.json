@@ -1,0 +1,38 @@
+[
+  {
+    "hsn_code": "2309",
+    "description": "Dog & Cat Food (Preparations used in animal feeding)",
+    "gst_rate": 18,
+    "effective_from": "2025-01-01"
+  },
+  {
+    "hsn_code": "3307",
+    "description": "Pet Shampoos, Grooming & Deodorizing Preparations",
+    "gst_rate": 18,
+    "effective_from": "2025-01-01"
+  },
+  {
+    "hsn_code": "4201",
+    "description": "Saddlery, Harnesses, Collars & Leashes",
+    "gst_rate": 12,
+    "effective_from": "2025-01-01"
+  },
+  {
+    "hsn_code": "3924",
+    "description": "Plastic Pet Bowls, Feeders & Litter Trays",
+    "gst_rate": 18,
+    "effective_from": "2025-01-01"
+  },
+  {
+    "hsn_code": "9503",
+    "description": "Pet Chew Toys & Interactive Play Items",
+    "gst_rate": 12,
+    "effective_from": "2025-01-01"
+  },
+  {
+    "hsn_code": "3004",
+    "description": "Veterinary Medicaments & Supplements",
+    "gst_rate": 12,
+    "effective_from": "2025-01-01"
+  }
+]

@@ -1,0 +1,181 @@
+INFO:     Will watch for changes in these directories: ['/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [35255] using WatchFiles
+INFO:     Started server process [35258]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:50627 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50636 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50636 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50633 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50634 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50635 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50633 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50635 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50634 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50632 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50631 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50634 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50631 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50641 - "POST /api/v1/catalog/items/bulk-delete HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50646 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50643 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50645 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50644 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50642 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50641 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50647 - "POST /api/v1/catalog/items/bulk-delete HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50652 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50649 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50651 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50650 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50648 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50647 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50654 - "POST /api/v1/catalog/bulk-upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50659 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50656 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50657 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50658 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50655 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50654 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50662 - "GET /api/v1/reports/invoice/INV-20261125-F0BB0F/pdf HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/protocols/http/httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/routers/reports.py", line 174, in download_invoice_pdf
+    v = item.variant
+        ^^^^^^^^^^^^
+AttributeError: 'InvoiceItem' object has no attribute 'variant'. Did you mean: 'variant_id'?
+INFO:     127.0.0.1:50663 - "GET /api/v1/reports/export-csv HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/app/routers/reports.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35258]
+INFO:     Started server process [37218]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:50675 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50675 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50672 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50672 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50674 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50673 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50671 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50674 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50673 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50670 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50672 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50670 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50682 - "GET /api/v1/reports/invoice/INV-20261125-F0BB0F/pdf HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/app/routers/reports.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37218]
+INFO:     Started server process [39678]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:50685 - "GET /api/v1/reports/export-csv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50686 - "GET /api/v1/reports/export-csv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50687 - "GET /api/v1/reports/invoice/INV-20261125-5F16D0/pdf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50691 - "OPTIONS /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50691 - "POST /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50696 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50693 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50695 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50694 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50692 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50691 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50701 - "OPTIONS /api/v1/pos/checkout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50701 - "POST /api/v1/pos/checkout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50706 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50703 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50705 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50704 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50702 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50701 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK

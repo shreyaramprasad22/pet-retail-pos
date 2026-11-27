@@ -1,0 +1,1373 @@
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import {
+  ShoppingCart, Package, Users, BarChart3, Search, Plus, Minus,
+  Trash2, CheckCircle2, ArrowRightLeft, CreditCard, Banknote, Smartphone,
+  PawPrint, FolderPlus, Upload, Download
+} from "lucide-react";
+
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState("pos");
+  const [items, setItems] = useState([]);
+  const [inventory, setInventory] = useState([]);
+  const [customers, setCustomers] = useState([]);
+  const [report, setReport] = useState(null);
+
+  // POS State
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [cart, setCart] = useState([]);
+  const [selectedCustomerId, setSelectedCustomerId] = useState("");
+  const [discount, setDiscount] = useState(0);
+  const [paymentMode, setPaymentMode] = useState("UPI");
+  const [receipt, setReceipt] = useState(null);
+  const [error, setError] = useState("");
+
+  // New Customer State
+  const [showCustForm, setShowCustForm] = useState(false);
+  const [newCust, setNewCust] = useState({ name: "", phone: "", state_code: "KA", pet_notes: "" });
+
+  // Catalog Master State
+  const [newProduct, setNewProduct] = useState({
+    product_name: "",
+    category: "Dog Food",
+    brand: "",
+    hsn_code: "2309",
+    gst_rate: 18,
+    sku: "",
+    variant_name: "",
+    unit_price: "",
+    shop_floor_qty: 10,
+    warehouse_qty: 50,
+    has_expiry: true,
+  });
+  const [uploadStatus, setUploadStatus] = useState("");
+  const [expiryAlertDays, setExpiryAlertDays] = useState(() => {
+    const saved = localStorage.getItem("yw_expiry_alert_days");
+    return saved !== null && !isNaN(Number(saved)) ? Number(saved) : 30;
+  });
+
+  const updateExpiryAlertDays = (val) => {
+    const days = Math.max(1, Number(val) || 1);
+    setExpiryAlertDays(days);
+    localStorage.setItem("yw_expiry_alert_days", String(days));
+  };
+  const [hsnRules, setHsnRules] = useState([]);
+  const [gstSyncStatus, setGstSyncStatus] = useState(null);
+  const [newHsn, setNewHsn] = useState({ hsn_code: "", description: "", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
+  const [selectedVariantIds, setSelectedVariantIds] = useState([]);
+  const [restockTarget, setRestockTarget] = useState(null);
+  const [restockForm, setRestockForm] = useState({ quantity: 10, batch_number: "", expiry_date: "" });
+
+  const fetchAll = async () => {
+    const [catRes, invRes, custRes, repRes, hsnRes, syncRes] = await Promise.allSettled([
+      axios.get(`${API}/catalog/items`),
+      axios.get(`${API}/inventory/`),
+      axios.get(`${API}/customers/`),
+      axios.get(`${API}/reports/summary`),
+      axios.get(`${API}/catalog/hsn-rules`),
+      axios.get(`${API}/catalog/hsn-rules/sync-status`),
+    ]);
+    if (catRes.status === "fulfilled") setItems(catRes.value.data);
+    if (invRes.status === "fulfilled") setInventory(invRes.value.data);
+    if (custRes.status === "fulfilled") setCustomers(custRes.value.data);
+    if (repRes.status === "fulfilled") setReport(repRes.value.data);
+    if (hsnRes?.status === "fulfilled") setHsnRules(hsnRes.value.data);
+    if (syncRes?.status === "fulfilled") setGstSyncStatus(syncRes.value.data);
+  };
+
+  useEffect(() => {
+    fetchAll();
+  }, []);
+
+  const getExpiryStatus = (expiryDate, customDays = null) => {
+    if (!expiryDate) return null;
+    const threshold = customDays != null && customDays > 0 ? Number(customDays) : expiryAlertDays;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const exp = new Date(expiryDate);
+    if (isNaN(exp.getTime())) return null;
+    const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+    if (diffDays < 0) return { label: `EXPIRED (${expiryDate})`, expired: true };
+    if (diffDays <= threshold) return { label: `Exp soon: ${expiryDate} (≤${threshold}d)`, expired: false };
+    return null;
+  };
+
+  const addToCart = (item) => {
+    const expInfo = (item.has_expiry === false ? null : getExpiryStatus(item.expiry_date, item.expiry_alert_days));
+    if (item.shop_floor_stock <= 0 || expInfo?.expired) return;
+    setCart((prev) => {
+      const existing = prev.find((c) => c.variant_id === item.variant_id);
+      if (existing) {
+        if (existing.quantity >= item.shop_floor_stock) return prev;
+        return prev.map((c) =>
+          c.variant_id === item.variant_id ? { ...c, quantity: c.quantity + 1 } : c
+        );
+      }
+      return [...prev, { ...item, quantity: 1 }];
+    });
+  };
+
+  const updateQty = (variant_id, delta) => {
+    setCart((prev) =>
+      prev
+        .map((c) => (c.variant_id === variant_id ? { ...c, quantity: c.quantity + delta } : c))
+        .filter((c) => c.quantity > 0)
+    );
+  };
+
+  const subtotal = cart.reduce((acc, c) => acc + c.unit_price * c.quantity, 0);
+  const totalTax = cart.reduce(
+    (acc, c) => acc + (c.unit_price * c.quantity * c.gst_rate) / 100,
+    0
+  );
+  const grandTotal = Math.max(subtotal + totalTax - Number(discount || 0), 0);
+
+  const handleCheckout = async () => {
+    setError("");
+    try {
+      const payload = {
+        customer_id: selectedCustomerId ? Number(selectedCustomerId) : null,
+        items: cart.map((c) => ({ variant_id: c.variant_id, quantity: c.quantity })),
+        discount_amount: Number(discount || 0),
+        payment_mode: paymentMode,
+      };
+      const res = await axios.post(`${API}/pos/checkout`, payload);
+      setReceipt(res.data);
+      setCart([]);
+      setDiscount(0);
+      fetchAll();
+    } catch (err) {
+      setError(err.response?.data?.detail || "Checkout failed.");
+    }
+  };
+
+  const handleReceiveStock = async (e) => {
+    e.preventDefault();
+    if (!restockTarget) return;
+    try {
+      await axios.post(`${API}/inventory/receive-stock`, {
+        stock_id: restockTarget.id,
+        quantity: Number(restockForm.quantity),
+        batch_number: restockForm.batch_number,
+        expiry_date: restockForm.expiry_date,
+        expiry_alert_days: restockForm.expiry_alert_days ? Number(restockForm.expiry_alert_days) : null,
+      });
+      setRestockTarget(null);
+      setRestockForm({ quantity: 10, batch_number: "", expiry_date: "", expiry_alert_days: "" });
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Failed to log received stock.");
+    }
+  };
+
+  const isExpiringSoon = (dateStr, customDays = null) => {
+    if (!dateStr) return false;
+    const threshold = customDays != null && customDays > 0 ? Number(customDays) : expiryAlertDays;
+    const exp = new Date(dateStr);
+    const diffDays = (exp - new Date()) / (1000 * 60 * 60 * 24);
+    return diffDays <= threshold;
+  };
+
+  const handleTransferToFloor = async (variant_id) => {
+    try {
+      await axios.post(`${API}/inventory/transfer-to-floor`, { variant_id, quantity: 5 });
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Transfer failed.");
+    }
+  };
+
+  const handleAddCustomer = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await axios.post(`${API}/customers/`, newCust);
+      setNewCust({ name: "", phone: "", state_code: "KA", pet_notes: "" });
+      setShowCustForm(false);
+      await fetchAll();
+      setSelectedCustomerId(res.data.id);
+    } catch (err) {
+      alert("Could not create customer (phone may already exist).");
+    }
+  };
+
+  const handleCreateProduct = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(`${API}/catalog/items`, {
+        ...newProduct,
+        gst_rate: Number(newProduct.gst_rate),
+        unit_price: Number(newProduct.unit_price),
+        shop_floor_qty: Number(newProduct.shop_floor_qty),
+        warehouse_qty: Number(newProduct.warehouse_qty),
+      });
+      setNewProduct({
+        product_name: "",
+        category: "Dog Food",
+        brand: "",
+        hsn_code: "2309",
+        gst_rate: 18,
+        sku: "",
+        variant_name: "",
+        unit_price: "",
+        shop_floor_qty: 10,
+        warehouse_qty: 50,
+        has_expiry: true,
+      });
+      setUploadStatus("Product added to catalog & inventory.");
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Failed to add product.");
+    }
+  };
+
+  const toggleSelectVariant = (id) => {
+    setSelectedVariantIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const toggleSelectAllVariants = () => {
+    if (selectedVariantIds.length === items.length) {
+      setSelectedVariantIds([]);
+    } else {
+      setSelectedVariantIds(items.map((i) => i.variant_id));
+    }
+  };
+
+  const handleBulkDeleteProducts = async () => {
+    if (selectedVariantIds.length === 0) return;
+    if (!window.confirm(`Remove ${selectedVariantIds.length} selected product(s) from database?`)) return;
+    try {
+      const res = await axios.post(`${API}/catalog/items/bulk-delete`, {
+        variant_ids: selectedVariantIds,
+      });
+      setCart((prev) => prev.filter((c) => !selectedVariantIds.includes(c.variant_id)));
+      setSelectedVariantIds([]);
+      const skippedMsg = res.data.skipped_invoiced
+        ? ` (${res.data.skipped_invoiced} skipped because they appear on past invoices)`
+        : "";
+      setUploadStatus(`Removed ${res.data.deleted} product(s) from database.${skippedMsg}`);
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Bulk delete failed.");
+    }
+  };
+
+  const handleDeleteProduct = async (variant_id, sku) => {
+    if (!window.confirm(`Remove ${sku} from catalog and inventory?`)) return;
+    try {
+      await axios.delete(`${API}/catalog/items/${variant_id}`);
+      setCart((prev) => prev.filter((c) => c.variant_id !== variant_id));
+      setUploadStatus(`Removed ${sku} from database.`);
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Could not remove product.");
+    }
+  };
+
+  const handleDeleteInvoice = async (invoice_id, invoice_number) => {
+    if (!window.confirm(`Delete invoice ${invoice_number}? This will restore stock and update revenue totals.`)) return;
+    try {
+      await axios.delete(`${API}/reports/invoices/${invoice_id}`);
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Could not delete invoice.");
+    }
+  };
+
+  const handleCsvUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const res = await axios.post(`${API}/catalog/bulk-upload`, formData);
+      setUploadStatus(
+        `Bulk upload complete: ${res.data.added} products added (${res.data.skipped_duplicates} existing SKUs updated).`
+      );
+      fetchAll();
+    } catch (err) {
+      alert("CSV upload failed: " + (err.response?.data?.detail || err.message));
+    } finally {
+      e.target.value = "";
+    }
+  };
+
+  const downloadSampleCsv = () => {
+    const csvContent =
+      "product_name,category,brand,hsn_code,gst_rate,sku,variant_name,unit_price,shop_floor_qty,warehouse_qty\n" +
+      "Pedigree Adult,Dog Food,Pedigree,2309,18,PED-ADL-3KG,Adult Chicken & Vegetables (3kg),750,12,40\n" +
+      "Drools Puppy,Dog Food,Drools,2309,18,DRL-PUP-1KG,Focus Puppy Super Premium (1.2kg),520,15,60\n" +
+      "Royal Canin Persian,Cat Food,Royal Canin,2309,18,RC-PER-2KG,Persian Adult Dry Cat Food (2kg),2150,8,25\n" +
+      "M-PETS Cat Litter,Hygiene,M-PETS,2508,12,MP-LIT-10L,Bentonite Clumping Litter Lavender (10L),650,10,30\n";
+    const blob = new Blob([csvContent], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "pet_store_catalog_template.csv";
+    a.click();
+  };
+
+  const categories = ["All", ...new Set(items.map((i) => i.category))];
+  const filteredItems = items.filter((i) => {
+    const matchesCat = selectedCategory === "All" || i.category === selectedCategory;
+    const matchesQuery =
+      i.product_name.toLowerCase().includes(search.toLowerCase()) ||
+      i.variant_name.toLowerCase().includes(search.toLowerCase()) ||
+      i.sku.toLowerCase().includes(search.toLowerCase());
+    return matchesCat && matchesQuery;
+  });
+
+  const handleSaveHsnRule = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(`${API}/catalog/hsn-rules`, {
+        ...newHsn,
+        gst_rate: parseFloat(newHsn.gst_rate),
+      });
+      setUploadStatus(`Saved GST rule: HSN ${newHsn.hsn_code} @ ${newHsn.gst_rate}% (effective ${newHsn.effective_from})`);
+      setNewHsn({ hsn_code: "", description: "", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
+      fetchAll();
+    } catch (err) {
+      setUploadStatus(err.response?.data?.detail || "Failed to save HSN tax rule");
+    }
+  };
+
+  const handleSyncGstPolicies = async () => {
+    try {
+      const res = await axios.post(`${API}/catalog/hsn-rules/sync`);
+      setGstSyncStatus(res.data);
+      setUploadStatus(`GST Policy Sync complete (${res.data.updated_count} rule(s) updated from ${res.data.source}).`);
+      fetchAll();
+    } catch (err) {
+      setUploadStatus("Failed to sync GST policies.");
+    }
+  };
+
+  const handleDeleteHsnRule = async (id) => {
+    await axios.delete(`${API}/catalog/hsn-rules/${id}`);
+    fetchAll();
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col">
+      <header className="bg-slate-900 text-white px-6 py-3 flex items-center justify-between shadow-md">
+        <div className="flex items-center gap-2.5">
+          <div className="bg-amber-500 p-2 rounded-lg text-slate-950">
+            <PawPrint className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="font-bold text-lg leading-tight">YoursWaggly</h1>
+            <p className="text-xs text-slate-400">Unified Store & Warehouse Terminal</p>
+          </div>
+        </div>
+
+        <nav className="flex gap-2">
+          {[
+            { id: "pos", label: "POS Terminal", icon: ShoppingCart },
+            { id: "catalog", label: "Catalog Master", icon: FolderPlus },
+            { id: "inventory", label: "Inventory & Bins", icon: Package },
+            { id: "customers", label: "Customers & Loyalty", icon: Users },
+            { id: "reports", label: "Sales & Audit", icon: BarChart3 },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition ${
+                  activeTab === tab.id
+                    ? "bg-amber-500 text-slate-950"
+                    : "text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
+      </header>
+
+      {/* TAB 1: POS & CHECKOUT */}
+      {activeTab === "pos" && (
+        <main className="flex-1 grid grid-cols-12 gap-6 p-6 max-w-7xl w-full mx-auto">
+          <div className="col-span-7 flex flex-col gap-4">
+            <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col gap-3">
+              <div className="relative">
+                <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Scan barcode or search SKU, brand, pet food variant..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+              <div className="flex gap-2 flex-wrap">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      selectedCategory === cat
+                        ? "bg-slate-900 text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              {filteredItems.map((item) => {
+                const expInfo = (item.has_expiry === false ? null : getExpiryStatus(item.expiry_date, item.expiry_alert_days));
+                const disabledCard = item.shop_floor_stock <= 0 || expInfo?.expired;
+                return (
+                <div
+                  key={item.variant_id}
+                  onClick={() => addToCart(item)}
+                  className={`bg-white p-4 rounded-xl shadow-sm border transition cursor-pointer flex flex-col justify-between ${
+                    !disabledCard
+                      ? "border-slate-200 hover:border-amber-500"
+                      : "border-red-200 opacity-60 cursor-not-allowed"
+                  }`}
+                >
+                  <div>
+                    <div className="flex justify-between items-start gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-amber-600">
+                        {item.brand}
+                      </span>
+                      <span className="text-[11px] font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-600">
+                        {item.sku}
+                      </span>
+                    </div>
+                    {expInfo && (
+                      <div className={`mt-1.5 inline-block text-[11px] font-semibold px-2 py-0.5 rounded ${
+                        expInfo.expired ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-800"
+                      }`}>
+                        {expInfo.label}
+                      </div>
+                    )}
+                    <h3 className="font-semibold text-slate-900 mt-1">{item.variant_name}</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      HSN: {item.hsn_code} • GST {item.gst_rate}%
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
+                    <span className="font-bold text-base text-slate-900">
+                      ₹{item.unit_price.toFixed(2)}
+                    </span>
+                    <span
+                      className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                        item.shop_floor_stock > 5
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-rose-50 text-rose-700"
+                      }`}
+                    >
+                      Floor: {item.shop_floor_stock} left
+                    </span>
+                  </div>
+                </div>
+                            );})}
+            </div>
+          </div>
+
+          <div className="col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h2 className="font-bold text-base flex items-center gap-2">
+                  <ShoppingCart className="w-4 h-4 text-amber-600" /> Current Order
+                </h2>
+                <button
+                  onClick={() => setShowCustForm(!showCustForm)}
+                  className="text-xs font-medium text-amber-600 hover:underline"
+                >
+                  + New Customer
+                </button>
+              </div>
+
+              <div className="mt-3">
+                <select
+                  value={selectedCustomerId}
+                  onChange={(e) => setSelectedCustomerId(e.target.value)}
+                  className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-slate-50"
+                >
+                  <option value="">Walk-in Customer (Intra-State KA)</option>
+                  {customers.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} ({c.phone}) • {c.loyalty_points} pts [{c.state_code}]
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {showCustForm && (
+                <form onSubmit={handleAddCustomer} className="mt-3 p-3 bg-amber-50 rounded-lg space-y-2 text-xs">
+                  <input
+                    required
+                    placeholder="Customer Name"
+                    value={newCust.name}
+                    onChange={(e) => setNewCust({ ...newCust, name: e.target.value })}
+                    className="w-full p-2 rounded border bg-white"
+                  />
+                  <div className="flex gap-2">
+                    <input
+                      required
+                      placeholder="Phone"
+                      value={newCust.phone}
+                      onChange={(e) => setNewCust({ ...newCust, phone: e.target.value })}
+                      className="w-2/3 p-2 rounded border bg-white"
+                    />
+                    <input
+                      placeholder="State (e.g. KA, TN)"
+                      value={newCust.state_code}
+                      onChange={(e) => setNewCust({ ...newCust, state_code: e.target.value.toUpperCase() })}
+                      className="w-1/3 p-2 rounded border bg-white"
+                    />
+                  </div>
+                  <input
+                    placeholder="Pet Notes (e.g. Shih Tzu puppy)"
+                    value={newCust.pet_notes}
+                    onChange={(e) => setNewCust({ ...newCust, pet_notes: e.target.value })}
+                    className="w-full p-2 rounded border bg-white"
+                  />
+                  <button type="submit" className="w-full bg-slate-900 text-white py-1.5 rounded font-medium">
+                    Save & Attach Customer
+                  </button>
+                </form>
+              )}
+
+              <div className="mt-4 space-y-2.5 max-h-64 overflow-y-auto">
+                {cart.length === 0 ? (
+                  <p className="text-sm text-slate-400 text-center py-10">
+                    Click any product card to add to bill
+                  </p>
+                ) : (
+                  cart.map((c) => (
+                    <div key={c.variant_id} className="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg">
+                      <div className="pr-2">
+                        <p className="text-sm font-medium text-slate-900">{c.variant_name}</p>
+                        <p className="text-xs text-slate-500">
+                          ₹{c.unit_price} × {c.quantity} (+{c.gst_rate}% GST)
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <button onClick={() => updateQty(c.variant_id, -1)} className="p-1 bg-white border rounded">
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-sm font-semibold w-5 text-center">{c.quantity}</span>
+                        <button onClick={() => updateQty(c.variant_id, 1)} className="p-1 bg-white border rounded">
+                          <Plus className="w-3 h-3" />
+                        </button>
+                        <button onClick={() => updateQty(c.variant_id, -c.quantity)} className="p-1 text-rose-500 ml-1">
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-slate-200 space-y-3 mt-4">
+              <div className="space-y-1 text-sm">
+                <div className="flex justify-between text-slate-600">
+                  <span>Subtotal</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-slate-600">
+                  <span>GST (CGST + SGST / IGST)</span>
+                  <span>₹{totalTax.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between items-center text-slate-600">
+                  <span>Discount (₹)</span>
+                  <input
+                    type="number"
+                    min="0"
+                    value={discount}
+                    onChange={(e) => setDiscount(e.target.value)}
+                    className="w-20 text-right border rounded px-2 py-0.5 text-sm"
+                  />
+                </div>
+                <div className="flex justify-between font-bold text-lg text-slate-900 pt-2 border-t">
+                  <span>Grand Total</span>
+                  <span>₹{grandTotal.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { id: "UPI", label: "UPI / GPay", icon: Smartphone },
+                  { id: "CASH", label: "Cash", icon: Banknote },
+                  { id: "CARD", label: "Card", icon: CreditCard },
+                ].map((m) => {
+                  const Icon = m.icon;
+                  return (
+                    <button
+                      key={m.id}
+                      onClick={() => setPaymentMode(m.id)}
+                      className={`py-2 px-2 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 ${
+                        paymentMode === m.id
+                          ? "border-amber-500 bg-amber-50 text-amber-800"
+                          : "border-slate-200 text-slate-600"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {m.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {error && <p className="text-xs text-rose-600 font-medium">{error}</p>}
+
+              <button
+                disabled={cart.length === 0}
+                onClick={handleCheckout}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-bold py-3 rounded-xl shadow-sm transition"
+              >
+                Complete Sale & Generate Invoice
+              </button>
+
+              {receipt && (
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900 space-y-1">
+                  <div className="flex items-center gap-1.5 font-bold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    Invoice {receipt.invoice_number} Paid via {receipt.payment_mode}
+                  </div>
+                  <p>
+                    Base: ₹{receipt.subtotal.toFixed(2)} | CGST: ₹{receipt.cgst.toFixed(2)} | SGST: ₹
+                    {receipt.sgst.toFixed(2)} | IGST: ₹{receipt.igst.toFixed(2)}
+                  </p>
+                  <div className="flex items-center justify-between pt-1">
+                    <p className="font-bold">Total Paid: ₹{receipt.grand_total.toFixed(2)}</p>
+                    <a
+                      href={`${API}/reports/invoice/${receipt.invoice_number}/pdf`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-2.5 py-1 rounded text-[11px]"
+                    >
+                      Download PDF Invoice
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </main>
+      )}
+
+      {/* TAB 2: CATALOG MASTER (ADD, BULK UPLOAD, OR REMOVE) */}
+      {activeTab === "catalog" && (
+        <main className="max-w-6xl w-full mx-auto p-6 space-y-6">
+          {uploadStatus && (
+            <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm font-medium flex justify-between items-center">
+              <span>{uploadStatus}</span>
+              <button onClick={() => setUploadStatus("")} className="text-xs underline">Dismiss</button>
+            </div>
+          )}
+
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-bold text-lg">Government GST Policy Slabs (HSN Master)</h2>
+                <p className="text-xs text-slate-500">
+                  Update or schedule GST rates by HSN code whenever CBIC revises slabs—applies automatically on the effective date across POS & invoices.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                {gstSyncStatus?.timestamp && (
+                  <span className="text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    Auto-Synced: {gstSyncStatus.timestamp}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={handleSyncGstPolicies}
+                  className="text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full transition"
+                >
+                  Check for Policy Updates
+                </button>
+              </div>
+            </div>
+
+            <form onSubmit={handleSaveHsnRule} className="grid grid-cols-12 gap-3 items-end bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
+              <div className="col-span-2">
+                <label className="text-xs font-semibold text-slate-600">HSN Code</label>
+                <input
+                  required
+                  placeholder="e.g. 2309"
+                  value={newHsn.hsn_code}
+                  onChange={(e) => setNewHsn({ ...newHsn, hsn_code: e.target.value })}
+                  className="w-full mt-1 p-2 border rounded-lg bg-white font-mono"
+                />
+              </div>
+              <div className="col-span-4">
+                <label className="text-xs font-semibold text-slate-600">Category / Notification Note</label>
+                <input
+                  placeholder="e.g. Pet Food & Supplements"
+                  value={newHsn.description}
+                  onChange={(e) => setNewHsn({ ...newHsn, description: e.target.value })}
+                  className="w-full mt-1 p-2 border rounded-lg bg-white"
+                />
+              </div>
+              <div className="col-span-2">
+                <label className="text-xs font-semibold text-slate-600">GST Slab (%)</label>
+                <select
+                  value={newHsn.gst_rate}
+                  onChange={(e) => setNewHsn({ ...newHsn, gst_rate: e.target.value })}
+                  className="w-full mt-1 p-2 border rounded-lg bg-white"
+                >
+                  <option value="0">0% (Exempt)</option>
+                  <option value="5">5%</option>
+                  <option value="12">12%</option>
+                  <option value="18">18%</option>
+                  <option value="28">28%</option>
+                </select>
+              </div>
+              <div className="col-span-2">
+                <label className="text-xs font-semibold text-slate-600">Effective From</label>
+                <input
+                  type="date"
+                  required
+                  value={newHsn.effective_from}
+                  onChange={(e) => setNewHsn({ ...newHsn, effective_from: e.target.value })}
+                  className="w-full mt-1 p-2 border rounded-lg bg-white"
+                />
+              </div>
+              <div className="col-span-2">
+                <button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 px-3 rounded-lg">
+                  Save Slab
+                </button>
+              </div>
+            </form>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-600 border-b text-xs uppercase">
+                  <tr>
+                    <th className="py-2 px-3">HSN Code</th>
+                    <th className="py-2 px-3">Description</th>
+                    <th className="py-2 px-3">GST Rate</th>
+                    <th className="py-2 px-3">Effective Date</th>
+                    <th className="py-2 px-3">Status</th>
+                    <th className="py-2 px-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {hsnRules.map((r) => {
+                    const today = new Date().toISOString().slice(0, 10);
+                    const isScheduled = r.effective_from > today;
+                    return (
+                      <tr key={r.id}>
+                        <td className="py-2 px-3 font-mono font-semibold">{r.hsn_code}</td>
+                        <td className="py-2 px-3 text-slate-600">{r.description || "—"}</td>
+                        <td className="py-2 px-3 font-bold text-slate-900">{r.gst_rate}%</td>
+                        <td className="py-2 px-3 text-xs font-mono">{r.effective_from}</td>
+                        <td className="py-2 px-3">
+                          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                            isScheduled ? "bg-blue-50 text-blue-700" : "bg-emerald-50 text-emerald-700"
+                          }`}>
+                            {isScheduled ? "Scheduled" : "Active"}
+                          </span>
+                        </td>
+                        <td className="py-2 px-3 text-right">
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteHsnRule(r.id)}
+                            className="text-xs text-rose-600 hover:underline"
+                          >
+                            Remove
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-12 gap-6">
+            <form onSubmit={handleCreateProduct} className="col-span-7 bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+              <h2 className="font-bold text-lg">Add Single Product & Variant</h2>
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <label className="text-xs font-semibold text-slate-600">Product Parent Name</label>
+                  <input
+                    required
+                    placeholder="e.g. Royal Canin Maxi"
+                    value={newProduct.product_name}
+                    onChange={(e) => setNewProduct({ ...newProduct, product_name: e.target.value })}
+                    className="w-full mt-1 p-2 border rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600">Brand</label>
+                  <input
+                    required
+                    placeholder="e.g. Royal Canin, Whiskas, M-PETS"
+                    value={newProduct.brand}
+                    onChange={(e) => setNewProduct({ ...newProduct, brand: e.target.value })}
+                    className="w-full mt-1 p-2 border rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600">Category</label>
+                  <select
+                    value={newProduct.category}
+                    onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
+                    className="w-full mt-1 p-2 border rounded-lg bg-white"
+                  >
+                    <option>Dog Food</option>
+                    <option>Cat Food</option>
+                    <option>Treats</option>
+                    <option>Toys</option>
+                    <option>Hygiene</option>
+                    <option>Accessories</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600">SKU Code (Unique)</label>
+                  <input
+                    required
+                    placeholder="e.g. RC-MAX-4KG"
+                    value={newProduct.sku}
+                    onChange={(e) => setNewProduct({ ...newProduct, sku: e.target.value.toUpperCase() })}
+                    className="w-full mt-1 p-2 border rounded-lg font-mono"
+                  />
+                </div>
+                <div className="col-span-2">
+                  <label className="text-xs font-semibold text-slate-600">Variant Description</label>
+                  <input
+                    required
+                    placeholder="e.g. Medium Puppy Dry Food (4kg)"
+                    value={newProduct.variant_name}
+                    onChange={(e) => setNewProduct({ ...newProduct, variant_name: e.target.value })}
+                    className="w-full mt-1 p-2 border rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600">Unit Price (₹ excl. GST)</label>
+                  <input
+                    required
+                    type="number"
+                    step="0.01"
+                    placeholder="1200"
+                    value={newProduct.unit_price}
+                    onChange={(e) => setNewProduct({ ...newProduct, unit_price: e.target.value })}
+                    className="w-full mt-1 p-2 border rounded-lg"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-xs font-semibold text-slate-600">HSN Code</label>
+                    <input
+                      required
+                      value={newProduct.hsn_code}
+                      onChange={(e) => setNewProduct({ ...newProduct, hsn_code: e.target.value })}
+                      className="w-full mt-1 p-2 border rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-slate-600">GST %</label>
+                    <select
+                      value={newProduct.gst_rate}
+                      onChange={(e) => setNewProduct({ ...newProduct, gst_rate: e.target.value })}
+                      className="w-full mt-1 p-2 border rounded-lg bg-white"
+                    >
+                      <option value={0}>0%</option>
+                      <option value={5}>5%</option>
+                      <option value={12}>12%</option>
+                      <option value={18}>18%</option>
+                      <option value={28}>28%</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600">Initial Shop Floor Qty</label>
+                  <input
+                    type="number"
+                    value={newProduct.shop_floor_qty}
+                    onChange={(e) => setNewProduct({ ...newProduct, shop_floor_qty: e.target.value })}
+                    className="w-full mt-1 p-2 border rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-slate-600">Initial Warehouse Qty</label>
+                  <input
+                    type="number"
+                    value={newProduct.warehouse_qty}
+                    onChange={(e) => setNewProduct({ ...newProduct, warehouse_qty: e.target.value })}
+                    className="w-full mt-1 p-2 border rounded-lg"
+                  />
+                </div>
+              </div>
+              <label className="flex items-center gap-2 text-xs text-slate-700 pt-1 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={newProduct.has_expiry}
+                  onChange={(e) => setNewProduct({ ...newProduct, has_expiry: e.target.checked })}
+                  className="rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                />
+                <span>Track Expiry Date &amp; Expiry Alerts for this product (uncheck for toys, brushes, collars, bowls)</span>
+              </label>
+              <button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-lg text-sm">
+                Save Product to Database
+              </button>
+            </form>
+
+            <div className="col-span-5 bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div className="space-y-3">
+                <h2 className="font-bold text-lg">Bulk Import Catalog (CSV)</h2>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Download the CSV template, add all your store SKUs, prices, HSN codes, and initial stock counts, and upload it here to populate PostgreSQL at once.
+                </p>
+                <button
+                  type="button"
+                  onClick={downloadSampleCsv}
+                  className="inline-flex items-center gap-2 text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 px-3.5 py-2 rounded-lg"
+                >
+                  <Download className="w-4 h-4" /> Download Sample CSV Template
+                </button>
+              </div>
+
+              <label className="mt-6 border-2 border-dashed border-slate-300 hover:border-amber-500 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer transition bg-slate-50">
+                <Upload className="w-8 h-8 text-slate-400 mb-2" />
+                <span className="text-sm font-semibold text-slate-700">Click to Upload .CSV File</span>
+                <span className="text-xs text-slate-500 mt-1">Creates Products, Variants & Stock Bins</span>
+                <input type="file" accept=".csv,text/csv,text/plain,application/vnd.ms-excel" onChange={handleCsvUpload} className="hidden" />
+              </label>
+            </div>
+          </div>
+
+          {/* Existing Products List with Remove Button */}
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div className="p-5 border-b border-slate-100 flex justify-between items-center">
+              <div>
+                <h2 className="font-bold text-lg">Current Catalog Items ({items.length})</h2>
+                <p className="text-xs text-slate-500">Select multiple items or remove unused products from the database</p>
+              </div>
+              {selectedVariantIds.length > 0 && (
+                <button
+                  onClick={handleBulkDeleteProducts}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-lg shadow-sm"
+                >
+                  <Trash2 className="w-3.5 h-3.5" /> Delete Selected ({selectedVariantIds.length})
+                </button>
+              )}
+            </div>
+            <table className="w-full text-left text-sm">
+              <thead className="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th className="py-3 px-4 w-10">
+                    <input
+                      type="checkbox"
+                      checked={items.length > 0 && selectedVariantIds.length === items.length}
+                      onChange={toggleSelectAllVariants}
+                      className="rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                    />
+                  </th>
+                  <th className="py-3 px-4">SKU</th>
+                  <th className="py-3 px-4">Brand</th>
+                  <th className="py-3 px-4">Product Variant</th>
+                  <th className="py-3 px-4">Category</th>
+                  <th className="py-3 px-4">Price</th>
+                  <th className="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {items.map((item) => (
+                  <tr key={item.variant_id} className={selectedVariantIds.includes(item.variant_id) ? "bg-amber-50/50" : ""}>
+                    <td className="py-3 px-4">
+                      <input
+                        type="checkbox"
+                        checked={selectedVariantIds.includes(item.variant_id)}
+                        onChange={() => toggleSelectVariant(item.variant_id)}
+                        className="rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      />
+                    </td>
+                    <td className="py-3 px-4 font-mono text-xs">{item.sku}</td>
+                    <td className="py-3 px-4 font-semibold text-amber-700">{item.brand}</td>
+                    <td className="py-3 px-4">{item.variant_name}</td>
+                    <td className="py-3 px-4 text-slate-500">{item.category}</td>
+                    <td className="py-3 px-4 font-semibold">₹{item.unit_price.toFixed(2)}</td>
+                    <td className="py-3 px-4 text-right">
+                      <button
+                        onClick={() => handleDeleteProduct(item.variant_id, item.sku)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Remove
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </main>
+      )}
+
+      {/* TAB 3: INVENTORY & WAREHOUSE BINS */}
+      {activeTab === "inventory" && (
+        <main className="max-w-6xl w-full mx-auto p-6 space-y-4">
+          <div className="bg-white border border-slate-200 px-4 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 text-slate-700">
+              <span className="font-semibold text-slate-900">Expiry Notification Window:</span>
+              <span>Warn when batch expires within</span>
+              <input
+                type="number"
+                min="1"
+                max="365"
+                value={expiryAlertDays}
+                onChange={(e) => updateExpiryAlertDays(e.target.value)}
+                className="w-16 px-2 py-1 border border-slate-300 rounded-lg font-bold text-center text-slate-900 bg-slate-50"
+              />
+              <span>days</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {[7, 15, 30, 60, 90].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => updateExpiryAlertDays(preset)}
+                  className={`px-2.5 py-1 rounded-md font-semibold transition ${
+                    expiryAlertDays === preset
+                      ? "bg-amber-500 text-slate-950"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  {preset}d
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {inventory.some((r) => r.quantity <= r.reorder_level || isExpiringSoon(r.expiry_date, r.expiry_alert_days)) && (
+            <div className="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl text-xs font-medium flex flex-wrap gap-4">
+              <span>
+                <strong>Attention Needed:</strong>{" "}
+                {inventory.filter((r) => r.quantity <= r.reorder_level).length} bin(s) at or below reorder level •{" "}
+                {inventory.filter((r) => isExpiringSoon(r.expiry_date, r.expiry_alert_days)).length} batch(es) expiring within {expiryAlertDays} days.
+              </span>
+            </div>
+          )}
+
+          {restockTarget && (
+            <form onSubmit={handleReceiveStock} className="bg-amber-50 border border-amber-200 p-4 rounded-xl flex flex-wrap items-end gap-3 text-xs">
+              <div className="flex-1 min-w-[180px]">
+                <p className="font-bold text-slate-900 text-sm">Receive Supplier Stock</p>
+                <p className="text-slate-600">{restockTarget.variant_name} ({restockTarget.location_type})</p>
+              </div>
+              <div>
+                <label className="font-semibold text-slate-700 block mb-1">Qty Received</label>
+                <input
+                  type="number"
+                  min="1"
+                  required
+                  value={restockForm.quantity}
+                  onChange={(e) => setRestockForm({ ...restockForm, quantity: e.target.value })}
+                  className="w-24 p-2 border rounded-lg bg-white"
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-slate-700 block mb-1">Batch # (Optional)</label>
+                <input
+                  placeholder="e.g. B-2026-11"
+                  value={restockForm.batch_number}
+                  onChange={(e) => setRestockForm({ ...restockForm, batch_number: e.target.value })}
+                  className="w-32 p-2 border rounded-lg bg-white"
+                />
+              </div>
+              {restockTarget.has_expiry !== false && (
+                <>
+                  <div>
+                    <label className="font-semibold text-slate-700 block mb-1">Expiry Date</label>
+                    <input
+                      type="date"
+                      value={restockForm.expiry_date}
+                      onChange={(e) => setRestockForm({ ...restockForm, expiry_date: e.target.value })}
+                      className="p-2 border rounded-lg bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 block mb-1">Alert Window (Days)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="365"
+                      placeholder={`Default (${expiryAlertDays}d)`}
+                      value={restockForm.expiry_alert_days || ""}
+                      onChange={(e) => setRestockForm({ ...restockForm, expiry_alert_days: e.target.value })}
+                      className="w-32 p-2 border rounded-lg bg-white"
+                    />
+                  </div>
+                </>
+              )}
+              <div className="flex gap-2">
+                <button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg">
+                  Add Stock
+                </button>
+                <button type="button" onClick={() => setRestockTarget(null)} className="bg-white border px-3 py-2 rounded-lg">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div className="p-5 border-b border-slate-100 flex justify-between items-center">
+              <div>
+                <h2 className="font-bold text-lg">Shop Floor & Warehouse Bin Inventory</h2>
+                <p className="text-xs text-slate-500">Real-time SKU counts, batch expiry tracking, and supplier restocking</p>
+              </div>
+            </div>
+            <table className="w-full text-left text-sm">
+              <thead className="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th className="py-3 px-4">SKU</th>
+                  <th className="py-3 px-4">Product Variant</th>
+                  <th className="py-3 px-4">Zone & Bin</th>
+                  <th className="py-3 px-4">Batch / Expiry</th>
+                  <th className="py-3 px-4">Stock Qty</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {inventory.map((row) => (
+                  <tr key={row.id}>
+                    <td className="py-3 px-4 font-mono text-xs">{row.sku}</td>
+                    <td className="py-3 px-4 font-medium">{row.variant_name}</td>
+                    <td className="py-3 px-4">
+                      <span
+                        className={`px-2 py-0.5 rounded text-xs font-semibold mr-2 ${
+                          row.location_type === "SHOP_FLOOR"
+                            ? "bg-blue-50 text-blue-700"
+                            : "bg-purple-50 text-purple-700"
+                        }`}
+                      >
+                        {row.location_type}
+                      </span>
+                      <span className="font-mono text-xs text-slate-500">{row.bin}</span>
+                    </td>
+                    <td className="py-3 px-4 text-xs">
+                      {row.has_expiry === false ? (
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded">Non-expiry item</span>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await axios.patch(`${API}/inventory/variant/${row.variant_id}/expiry-alert`, { has_expiry: true });
+                              fetchAll();
+                            }}
+                            className="text-[11px] text-amber-700 hover:underline"
+                          >
+                            + Enable expiry
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="mb-1 flex items-center gap-1">
+                            <span className="text-[11px] text-slate-400">Alert:</span>
+                            <input
+                              type="number"
+                              min="1"
+                              max="365"
+                              placeholder={`${expiryAlertDays}d`}
+                              defaultValue={row.expiry_alert_days || ""}
+                              onBlur={async (e) => {
+                                const val = e.target.value ? Number(e.target.value) : null;
+                                await axios.patch(`${API}/inventory/variant/${row.variant_id}/expiry-alert`, { expiry_alert_days: val });
+                                fetchAll();
+                              }}
+                              className="w-14 px-1.5 py-0.5 text-[11px] border border-slate-200 rounded bg-slate-50 text-center font-semibold"
+                              title="Custom expiry alert days for this product (leave blank for default)"
+                            />
+                            <span className="text-[11px] text-slate-400">days</span>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await axios.patch(`${API}/inventory/variant/${row.variant_id}/expiry-alert`, { has_expiry: false });
+                                fetchAll();
+                              }}
+                              className="ml-1.5 text-[10px] text-slate-400 hover:text-rose-600"
+                              title="Disable expiry tracking for non-food items"
+                            >
+                              ✕ No expiry
+                            </button>
+                          </div>
+                          {row.batch_number && <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded mr-1.5">{row.batch_number}</span>}
+                          {row.expiry_date ? (
+                            <span className={`px-2 py-0.5 rounded font-semibold ${(row.has_expiry !== false && isExpiringSoon(row.expiry_date, row.expiry_alert_days)) ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-600"}`}>
+                              Exp: {row.expiry_date}
+                            </span>
+                          ) : (
+                            <span className="text-slate-400">—</span>
+                          )}
+                        </>
+                      )}
+                    </td>
+                    <td className="py-3 px-4">
+                      <span className={`font-bold ${row.quantity <= row.reorder_level ? "text-rose-600" : "text-slate-900"}`}>
+                        {row.quantity}
+                      </span>
+                      {row.quantity <= row.reorder_level && (
+                        <span className="ml-1.5 text-[10px] font-semibold bg-rose-50 text-rose-600 px-1.5 py-0.5 rounded">
+                          LOW
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-right space-x-2">
+                      <button
+                        onClick={() => {
+                          setRestockTarget(row);
+                          setRestockForm({ quantity: 10, batch_number: row.batch_number, expiry_date: row.expiry_date });
+                        }}
+                        className="inline-flex items-center gap-1 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg font-medium"
+                      >
+                        + Receive
+                      </button>
+                      {row.location_type === "WAREHOUSE" && (
+                        <button
+                          onClick={() => handleTransferToFloor(row.variant_id)}
+                          className="inline-flex items-center gap-1.5 text-xs bg-slate-900 hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg"
+                        >
+                          <ArrowRightLeft className="w-3.5 h-3.5" /> Floor (+5)
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </main>
+      )}
+
+      {/* TAB 4: CUSTOMERS & LOYALTY */}
+      {activeTab === "customers" && (
+        <main className="max-w-5xl w-full mx-auto p-6">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div className="p-5 border-b border-slate-100">
+              <h2 className="font-bold text-lg">Customer Profiles & Pet Loyalty</h2>
+            </div>
+            <table className="w-full text-left text-sm">
+              <thead className="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th className="py-3 px-4">Customer</th>
+                  <th className="py-3 px-4">Phone</th>
+                  <th className="py-3 px-4">State</th>
+                  <th className="py-3 px-4">Pet Profile</th>
+                  <th className="py-3 px-4">Loyalty Points</th>
+                  <th className="py-3 px-4">Lifetime Value</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {customers.map((c) => (
+                  <tr key={c.id}>
+                    <td className="py-3 px-4 font-semibold">{c.name}</td>
+                    <td className="py-3 px-4">{c.phone}</td>
+                    <td className="py-3 px-4">{c.state_code}</td>
+                    <td className="py-3 px-4 text-slate-600">{c.pet_notes || "—"}</td>
+                    <td className="py-3 px-4 font-bold text-amber-600">{c.loyalty_points} pts</td>
+                    <td className="py-3 px-4 font-semibold">₹{Number(c.lifetime_value).toFixed(2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </main>
+      )}
+
+      {/* TAB 5: REPORTING & TENDER RECONCILIATION */}
+      {activeTab === "reports" && report && (
+        <main className="max-w-6xl w-full mx-auto p-6 space-y-6">
+          <div className="grid grid-cols-4 gap-4">
+            <div className="bg-white p-5 rounded-xl border shadow-sm">
+              <p className="text-xs text-slate-500 uppercase font-semibold">Total Revenue</p>
+              <p className="text-2xl font-bold mt-1">₹{report.total_revenue.toFixed(2)}</p>
+            </div>
+            <div className="bg-white p-5 rounded-xl border shadow-sm">
+              <p className="text-xs text-slate-500 uppercase font-semibold">UPI / GPay Tender</p>
+              <p className="text-2xl font-bold text-emerald-600 mt-1">
+                ₹{(report.tender_breakdown.UPI || 0).toFixed(2)}
+              </p>
+            </div>
+            <div className="bg-white p-5 rounded-xl border shadow-sm">
+              <p className="text-xs text-slate-500 uppercase font-semibold">Cash Drawer</p>
+              <p className="text-2xl font-bold text-amber-600 mt-1">
+                ₹{(report.tender_breakdown.CASH || 0).toFixed(2)}
+              </p>
+            </div>
+            <div className="bg-white p-5 rounded-xl border shadow-sm">
+              <p className="text-xs text-slate-500 uppercase font-semibold">Card Settlement</p>
+              <p className="text-2xl font-bold text-blue-600 mt-1">
+                ₹{(report.tender_breakdown.CARD || 0).toFixed(2)}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
+            <div className="p-4 border-b flex justify-between items-center">
+              <div>
+                <h2 className="font-bold">Audit Log: Recent Invoices</h2>
+                <p className="text-xs text-slate-500">Download itemized tax summary for monthly GST filing</p>
+              </div>
+              <a
+                href={`${API}/reports/export-csv`}
+                download="yourswaggly_gst_sales_report.csv"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg shadow-sm"
+              >
+                Export GST CSV
+              </a>
+            </div>
+            <table className="w-full text-left text-sm">
+              <thead className="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th className="py-3 px-4">Invoice #</th>
+                  <th className="py-3 px-4">Payment Mode</th>
+                  <th className="py-3 px-4">Grand Total</th>
+                  <th className="py-3 px-4">Timestamp (UTC)</th>
+                  <th className="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {report.recent_invoices.map((inv) => (
+                  <tr key={inv.invoice_number}>
+                    <td className="py-3 px-4 font-mono text-xs font-semibold">{inv.invoice_number}</td>
+                    <td className="py-3 px-4">{inv.payment_mode}</td>
+                    <td className="py-3 px-4 font-bold">₹{inv.grand_total.toFixed(2)}</td>
+                    <td className="py-3 px-4 text-slate-500 text-xs">{inv.created_at}</td>
+                    <td className="py-3 px-4 text-right">
+                      <a
+                        href={`${API}/reports/invoice/${inv.invoice_number}/pdf`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-200 mr-2"
+                      >
+                        PDF
+                      </a>
+                      <button
+                        onClick={() => handleDeleteInvoice(inv.id, inv.invoice_number)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </main>
+      )}
+    </div>
+  );
+}
