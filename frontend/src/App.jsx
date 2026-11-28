@@ -523,7 +523,7 @@ export default function App() {
                 <form onSubmit={handleAddCustomer} className="mt-3 p-3 bg-amber-50 rounded-lg space-y-2 text-xs">
                   <input
                     required
-                    placeholder="Customer Name"
+                    placeholder="Customer Name *"
                     value={newCust.name}
                     onChange={(e) => setNewCust({ ...newCust, name: e.target.value })}
                     className="w-full p-2 rounded border bg-white"
@@ -531,7 +531,7 @@ export default function App() {
                   <div className="flex gap-2">
                     <input
                       required
-                      placeholder="Phone"
+                      placeholder="Phone *"
                       value={newCust.phone}
                       onChange={(e) => setNewCust({ ...newCust, phone: e.target.value })}
                       className="w-2/3 p-2 rounded border bg-white"
@@ -711,7 +711,7 @@ export default function App() {
 
             <form onSubmit={handleSaveHsnRule} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
               <div className="lg:col-span-2">
-                <label className="text-xs font-semibold text-slate-600">HSN Code</label>
+                <label className="text-xs font-semibold text-slate-600">HSN Code<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                 <input
                   required
                   placeholder="e.g. 2309"
@@ -730,7 +730,7 @@ export default function App() {
                 />
               </div>
               <div className="lg:col-span-2">
-                <label className="text-xs font-semibold text-slate-600">GST Slab (%)</label>
+                <label className="text-xs font-semibold text-slate-600">GST Slab (%)<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                 <select
                   value={newHsn.gst_rate}
                   onChange={(e) => setNewHsn({ ...newHsn, gst_rate: e.target.value })}
@@ -744,7 +744,7 @@ export default function App() {
                 </select>
               </div>
               <div className="lg:col-span-2">
-                <label className="text-xs font-semibold text-slate-600">Effective From</label>
+                <label className="text-xs font-semibold text-slate-600">Effective From<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                 <input
                   type="date"
                   required
@@ -811,7 +811,7 @@ export default function App() {
               <h2 className="font-bold text-lg">Add Single Product & Variant</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div>
-                  <label className="text-xs font-semibold text-slate-600">Product Parent Name</label>
+                  <label className="text-xs font-semibold text-slate-600">Product Parent Name<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                   <input
                     required
                     placeholder="e.g. Royal Canin Maxi"
@@ -821,7 +821,7 @@ export default function App() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-600">Brand</label>
+                  <label className="text-xs font-semibold text-slate-600">Brand<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                   <input
                     required
                     placeholder="e.g. Royal Canin, Whiskas, M-PETS"
@@ -831,7 +831,7 @@ export default function App() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-600">Category</label>
+                  <label className="text-xs font-semibold text-slate-600">Category<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                   <select
                     value={newProduct.category}
                     onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
@@ -846,7 +846,7 @@ export default function App() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-600">SKU Code (Unique)</label>
+                  <label className="text-xs font-semibold text-slate-600">SKU Code (Unique)<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                   <input
                     required
                     placeholder="e.g. RC-MAX-4KG"
@@ -856,7 +856,7 @@ export default function App() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold text-slate-600">Variant Description</label>
+                  <label className="text-xs font-semibold text-slate-600">Variant Description<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                   <input
                     required
                     placeholder="e.g. Medium Puppy Dry Food (4kg)"
@@ -866,7 +866,7 @@ export default function App() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-600">Unit Price (₹ excl. GST)</label>
+                  <label className="text-xs font-semibold text-slate-600">Unit Price (₹ excl. GST)<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                   <input
                     required
                     type="number"
@@ -879,7 +879,7 @@ export default function App() {
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-xs font-semibold text-slate-600">HSN Code</label>
+                    <label className="text-xs font-semibold text-slate-600">HSN Code<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                     <input
                       required
                       value={newProduct.hsn_code}
@@ -888,7 +888,7 @@ export default function App() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-slate-600">GST %</label>
+                    <label className="text-xs font-semibold text-slate-600">GST %<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                     <select
                       value={newProduct.gst_rate}
                       onChange={(e) => setNewProduct({ ...newProduct, gst_rate: e.target.value })}
@@ -1078,7 +1078,7 @@ export default function App() {
                 <p className="text-slate-600">{restockTarget.variant_name} ({restockTarget.location_type})</p>
               </div>
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Qty Received</label>
+                <label className="font-semibold text-slate-700 block mb-1">Qty Received<span className="text-rose-500 font-bold ml-0.5">*</span></label>
                 <input
                   type="number"
                   min="1"
