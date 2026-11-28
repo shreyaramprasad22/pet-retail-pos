@@ -906,8 +906,11 @@ export default function App() {
                   <label className="text-xs font-semibold text-slate-600">Initial Shop Floor Qty</label>
                   <input
                     type="number"
+                    min="0"
+                    step="1"
+                    inputMode="numeric"
                     value={newProduct.shop_floor_qty}
-                    onChange={(e) => setNewProduct({ ...newProduct, shop_floor_qty: e.target.value })}
+                    onChange={(e) => setNewProduct({ ...newProduct, shop_floor_qty: e.target.value.replace(/\D/g, "") })}
                     className="w-full mt-1 p-2 border rounded-lg"
                   />
                 </div>
@@ -915,8 +918,11 @@ export default function App() {
                   <label className="text-xs font-semibold text-slate-600">Initial Warehouse Qty</label>
                   <input
                     type="number"
+                    min="0"
+                    step="1"
+                    inputMode="numeric"
                     value={newProduct.warehouse_qty}
-                    onChange={(e) => setNewProduct({ ...newProduct, warehouse_qty: e.target.value })}
+                    onChange={(e) => setNewProduct({ ...newProduct, warehouse_qty: e.target.value.replace(/\D/g, "") })}
                     className="w-full mt-1 p-2 border rounded-lg"
                   />
                 </div>
@@ -1082,9 +1088,11 @@ export default function App() {
                 <input
                   type="number"
                   min="1"
+                  step="1"
+                  inputMode="numeric"
                   required
                   value={restockForm.quantity}
-                  onChange={(e) => setRestockForm({ ...restockForm, quantity: e.target.value })}
+                  onChange={(e) => setRestockForm({ ...restockForm, quantity: e.target.value.replace(/\D/g, "") })}
                   className="w-24 p-2 border rounded-lg bg-white"
                 />
               </div>
