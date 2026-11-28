@@ -29,7 +29,7 @@ const formatApiError = (err, fallback) => {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState("pos");
+  const [activeTab, setActiveTab] = useState("catalog");
   const [items, setItems] = useState([]);
   const [inventory, setInventory] = useState([]);
   const [customers, setCustomers] = useState([]);
