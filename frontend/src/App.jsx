@@ -76,7 +76,7 @@ export default function App() {
   };
   const [hsnRules, setHsnRules] = useState([]);
   const [gstSyncStatus, setGstSyncStatus] = useState(null);
-  const [newHsn, setNewHsn] = useState({ hsn_code: "", description: "", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
+  const [newHsn, setNewHsn] = useState({ hsn_code: "", description: "Dog & Cat Food (Preparations used in animal feeding)", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
   const [selectedVariantIds, setSelectedVariantIds] = useState([]);
   const [restockTarget, setRestockTarget] = useState(null);
   const [restockForm, setRestockForm] = useState({ quantity: 10, batch_number: "", expiry_date: "" });
@@ -363,7 +363,7 @@ export default function App() {
         gst_rate: parseFloat(newHsn.gst_rate),
       });
       setUploadStatus(`Saved GST rule: HSN ${newHsn.hsn_code} @ ${newHsn.gst_rate}% (effective ${newHsn.effective_from})`);
-      setNewHsn({ hsn_code: "", description: "", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
+      setNewHsn({ hsn_code: "", description: "Dog & Cat Food (Preparations used in animal feeding)", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
       fetchAll();
     } catch (err) {
       setUploadStatus(formatApiError(err, "Failed to save HSN tax rule"));
@@ -744,13 +744,22 @@ export default function App() {
                 />
               </div>
               <div className="sm:col-span-2 lg:col-span-4">
-                <label className="text-xs font-semibold text-slate-600">Category / Notification Note</label>
-                <input
-                  placeholder="e.g. Pet Food & Supplements"
+                <label className="text-xs font-semibold text-slate-600">Category / Notification Note<span className="text-rose-500 font-bold ml-0.5">*</span></label>
+                <select
                   value={newHsn.description}
                   onChange={(e) => setNewHsn({ ...newHsn, description: e.target.value })}
                   className="w-full mt-1 p-2 border rounded-lg bg-white"
-                />
+                >
+                  <option value="Dog & Cat Food (Preparations used in animal feeding)">Dog & Cat Food (Preparations used in animal feeding)</option>
+                  <option value="Pet Treats, Biscuits & Chews">Pet Treats, Biscuits & Chews</option>
+                  <option value="Veterinary Medicaments & Supplements">Veterinary Medicaments & Supplements</option>
+                  <option value="Pet Shampoos, Grooming & Deodorizing Preparations">Pet Shampoos, Grooming & Deodorizing Preparations</option>
+                  <option value="Plastic Pet Bowls, Feeders & Litter Trays">Plastic Pet Bowls, Feeders & Litter Trays</option>
+                  <option value="Cat Litter & Mineral Absorbents">Cat Litter & Mineral Absorbents</option>
+                  <option value="Saddlery, Harnesses, Collars & Leashes">Saddlery, Harnesses, Collars & Leashes</option>
+                  <option value="Pet Chew Toys & Interactive Play Items">Pet Chew Toys & Interactive Play Items</option>
+                  <option value="Pet Beds, Crates & Carriers">Pet Beds, Crates & Carriers</option>
+                </select>
               </div>
               <div className="lg:col-span-2">
                 <label className="text-xs font-semibold text-slate-600">GST Slab (%)<span className="text-rose-500 font-bold ml-0.5">*</span></label>
