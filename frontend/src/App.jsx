@@ -8,6 +8,12 @@ import {
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
 
+const isValidWholeNumber = (val, min = 0) => {
+  const str = String(val ?? "").trim();
+  if (!/^\d+$/.test(str)) return false;
+  return Number(str) >= min;
+};
+
 const formatApiError = (err, fallback) => {
   const detail = err?.response?.data?.detail;
   if (typeof detail === "string") return detail;
@@ -160,7 +166,7 @@ export default function App() {
 
   const handleReceiveStock = async (e) => {
     e.preventDefault();
-    if (!restockTarget) return;
+    if (!restockTarget || !isValidWholeNumber(restockForm.quantity, 1)) return;
     try {
       await axios.post(`${API}/inventory/receive-stock`, {
         stock_id: restockTarget.id,
@@ -209,6 +215,9 @@ export default function App() {
 
   const handleCreateProduct = async (e) => {
     e.preventDefault();
+    if (!isValidWholeNumber(newProduct.shop_floor_qty, 0) || !isValidWholeNumber(newProduct.warehouse_qty, 0)) {
+      return;
+    }
     try {
       await axios.post(`${API}/catalog/items`, {
         ...newProduct,
@@ -924,9 +933,18 @@ export default function App() {
                     step="1"
                     inputMode="numeric"
                     value={newProduct.shop_floor_qty}
-                    onChange={(e) => setNewProduct({ ...newProduct, shop_floor_qty: e.target.value.replace(/\D/g, "") })}
-                    className="w-full mt-1 p-2 border rounded-lg"
+                    onChange={(e) => setNewProduct({ ...newProduct, shop_floor_qty: e.target.value })}
+                    className={`w-full mt-1 p-2 border rounded-lg ${
+                      newProduct.shop_floor_qty !== "" && !isValidWholeNumber(newProduct.shop_floor_qty, 0)
+                        ? "border-rose-500 bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                        : ""
+                    }`}
                   />
+                  {newProduct.shop_floor_qty !== "" && !isValidWholeNumber(newProduct.shop_floor_qty, 0) && (
+                    <p className="text-[11px] font-medium text-rose-600 mt-1">
+                      Invalid quantity: enter a whole number (e.g. 10)
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-slate-600">Initial Warehouse Qty</label>
@@ -936,9 +954,18 @@ export default function App() {
                     step="1"
                     inputMode="numeric"
                     value={newProduct.warehouse_qty}
-                    onChange={(e) => setNewProduct({ ...newProduct, warehouse_qty: e.target.value.replace(/\D/g, "") })}
-                    className="w-full mt-1 p-2 border rounded-lg"
+                    onChange={(e) => setNewProduct({ ...newProduct, warehouse_qty: e.target.value })}
+                    className={`w-full mt-1 p-2 border rounded-lg ${
+                      newProduct.warehouse_qty !== "" && !isValidWholeNumber(newProduct.warehouse_qty, 0)
+                        ? "border-rose-500 bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                        : ""
+                    }`}
                   />
+                  {newProduct.warehouse_qty !== "" && !isValidWholeNumber(newProduct.warehouse_qty, 0) && (
+                    <p className="text-[11px] font-medium text-rose-600 mt-1">
+                      Invalid quantity: enter a whole number (e.g. 50)
+                    </p>
+                  )}
                 </div>
               </div>
               <label className="flex items-center gap-2 text-xs text-slate-700 pt-1 cursor-pointer select-none">
@@ -1106,9 +1133,16 @@ export default function App() {
                   inputMode="numeric"
                   required
                   value={restockForm.quantity}
-                  onChange={(e) => setRestockForm({ ...restockForm, quantity: e.target.value.replace(/\D/g, "") })}
-                  className="w-24 p-2 border rounded-lg bg-white"
+                  onChange={(e) => setRestockForm({ ...restockForm, quantity: e.target.value })}
+                  className={`w-28 p-2 border rounded-lg bg-white ${
+                    restockForm.quantity !== "" && !isValidWholeNumber(restockForm.quantity, 1)
+                      ? "border-rose-500 bg-rose-50"
+                      : ""
+                  }`}
                 />
+                {restockForm.quantity !== "" && !isValidWholeNumber(restockForm.quantity, 1) && (
+                  <p className="text-[11px] font-medium text-rose-600 mt-1">Whole numbers only (min 1)</p>
+                )}
               </div>
               <div>
                 <label className="font-semibold text-slate-700 block mb-1">Batch # (Optional)</label>
