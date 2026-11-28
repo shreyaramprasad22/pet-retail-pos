@@ -8,6 +8,20 @@ import {
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
 
+const formatApiError = (err, fallback) => {
+  const detail = err?.response?.data?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail
+      .map((d) => {
+        const field = Array.isArray(d.loc) ? d.loc[d.loc.length - 1] : "";
+        return field ? `${field}: ${d.msg}` : d.msg;
+      })
+      .join("\n");
+  }
+  return err?.message || fallback;
+};
+
 export default function App() {
   const [activeTab, setActiveTab] = useState("pos");
   const [items, setItems] = useState([]);
@@ -140,7 +154,7 @@ export default function App() {
       setDiscount(0);
       fetchAll();
     } catch (err) {
-      setError(err.response?.data?.detail || "Checkout failed.");
+      setError(formatApiError(err, "Checkout failed."));
     }
   };
 
@@ -159,7 +173,7 @@ export default function App() {
       setRestockForm({ quantity: 10, batch_number: "", expiry_date: "", expiry_alert_days: "" });
       fetchAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Failed to log received stock.");
+      alert(formatApiError(err, "Failed to log received stock."));
     }
   };
 
@@ -176,7 +190,7 @@ export default function App() {
       await axios.post(`${API}/inventory/transfer-to-floor`, { variant_id, quantity: 5 });
       fetchAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Transfer failed.");
+      alert(formatApiError(err, "Transfer failed."));
     }
   };
 
@@ -219,7 +233,7 @@ export default function App() {
       setUploadStatus("Product added to catalog & inventory.");
       fetchAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Failed to add product.");
+      alert(formatApiError(err, "Failed to add product."));
     }
   };
 
@@ -252,7 +266,7 @@ export default function App() {
       setUploadStatus(`Removed ${res.data.deleted} product(s) from database.${skippedMsg}`);
       fetchAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Bulk delete failed.");
+      alert(formatApiError(err, "Bulk delete failed."));
     }
   };
 
@@ -264,7 +278,7 @@ export default function App() {
       setUploadStatus(`Removed ${sku} from database.`);
       fetchAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Could not remove product.");
+      alert(formatApiError(err, "Could not remove product."));
     }
   };
 
@@ -275,7 +289,7 @@ export default function App() {
       if (String(selectedCustomerId) === String(customer_id)) setSelectedCustomerId("");
       fetchAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Could not remove customer.");
+      alert(formatApiError(err, "Could not remove customer."));
     }
   };
 
@@ -285,7 +299,7 @@ export default function App() {
       await axios.delete(`${API}/reports/invoices/${invoice_id}`);
       fetchAll();
     } catch (err) {
-      alert(err.response?.data?.detail || "Could not delete invoice.");
+      alert(formatApiError(err, "Could not delete invoice."));
     }
   };
 
@@ -301,7 +315,7 @@ export default function App() {
       );
       fetchAll();
     } catch (err) {
-      alert("CSV upload failed: " + (err.response?.data?.detail || err.message));
+      alert("CSV upload failed: " + formatApiError(err, err.message));
     } finally {
       e.target.value = "";
     }
@@ -343,7 +357,7 @@ export default function App() {
       setNewHsn({ hsn_code: "", description: "", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
       fetchAll();
     } catch (err) {
-      setUploadStatus(err.response?.data?.detail || "Failed to save HSN tax rule");
+      setUploadStatus(formatApiError(err, "Failed to save HSN tax rule"));
     }
   };
 
