@@ -268,6 +268,17 @@ export default function App() {
     }
   };
 
+  const handleDeleteCustomer = async (customer_id, name) => {
+    if (!window.confirm(`Remove customer ${name}?`)) return;
+    try {
+      await axios.delete(`${API}/customers/${customer_id}`);
+      if (String(selectedCustomerId) === String(customer_id)) setSelectedCustomerId("");
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Could not remove customer.");
+    }
+  };
+
   const handleDeleteInvoice = async (invoice_id, invoice_number) => {
     if (!window.confirm(`Delete invoice ${invoice_number}? This will restore stock and update revenue totals.`)) return;
     try {
@@ -1267,6 +1278,7 @@ export default function App() {
                   <th className="py-3 px-4">Pet Profile</th>
                   <th className="py-3 px-4">Loyalty Points</th>
                   <th className="py-3 px-4">Lifetime Value</th>
+                  <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -1278,6 +1290,14 @@ export default function App() {
                     <td className="py-3 px-4 text-slate-600">{c.pet_notes || "—"}</td>
                     <td className="py-3 px-4 font-bold text-amber-600">{c.loyalty_points} pts</td>
                     <td className="py-3 px-4 font-semibold">₹{Number(c.lifetime_value).toFixed(2)}</td>
+                    <td className="py-3 px-4 text-right">
+                      <button
+                        onClick={() => handleDeleteCustomer(c.id, c.name)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Remove
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

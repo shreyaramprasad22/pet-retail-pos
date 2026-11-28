@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import Optional
 from ..database import get_db
-from ..models import Customer
+from ..models import Customer, Invoice
 
 router = APIRouter(prefix="/api/v1/customers", tags=["Customers"])
 
@@ -24,3 +24,13 @@ def create_customer(payload: CustomerCreate, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(customer)
     return customer
+
+@router.delete("/{customer_id}")
+def delete_customer(customer_id: int, db: Session = Depends(get_db)):
+    customer = db.query(Customer).filter(Customer.id == customer_id).first()
+    if not customer:
+        raise HTTPException(status_code=404, detail="Customer not found")
+    db.query(Invoice).filter(Invoice.customer_id == customer_id).update({"customer_id": None})
+    db.delete(customer)
+    db.commit()
+    return {"deleted": customer_id}
