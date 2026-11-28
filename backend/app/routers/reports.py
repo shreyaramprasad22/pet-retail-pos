@@ -136,7 +136,7 @@ def download_invoice_pdf(invoice_number: str, db: Session = Depends(get_db)):
     c.setFont("Helvetica-Bold", 10)
     c.drawRightString(width - 40, height - 50, f"INVOICE: {inv.invoice_number}")
     c.setFont("Helvetica", 9)
-    c.drawRightString(width - 40, height - 65, f"Date: {inv.created_at.strftime("%Y-%m-%d %H:%M UTC")}")
+    c.drawRightString(width - 40, height - 65, f"Date: {inv.created_at.strftime('%Y-%m-%d %H:%M UTC')}")
     pm = inv.payment_mode.value if hasattr(inv.payment_mode, "value") else str(inv.payment_mode)
     c.drawRightString(width - 40, height - 78, f"Payment Mode: {pm}")
 
