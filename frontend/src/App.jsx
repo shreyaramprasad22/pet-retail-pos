@@ -354,7 +354,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col">
-      <header className="bg-slate-900 text-white px-6 py-3 flex items-center justify-between shadow-md">
+      <header className="bg-slate-900 text-white px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-md">
         <div className="flex items-center gap-2.5">
           <div className="bg-amber-500 p-2 rounded-lg text-slate-950">
             <PawPrint className="w-5 h-5" />
@@ -365,7 +365,7 @@ export default function App() {
           </div>
         </div>
 
-        <nav className="flex gap-2">
+        <nav className="flex gap-2 overflow-x-auto pb-1 md:pb-0 whitespace-nowrap">
           {[
             { id: "pos", label: "POS Terminal", icon: ShoppingCart },
             { id: "catalog", label: "Catalog Master", icon: FolderPlus },
@@ -394,8 +394,8 @@ export default function App() {
 
       {/* TAB 1: POS & CHECKOUT */}
       {activeTab === "pos" && (
-        <main className="flex-1 grid grid-cols-12 gap-6 p-6 max-w-7xl w-full mx-auto">
-          <div className="col-span-7 flex flex-col gap-4">
+        <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 p-3 sm:p-6 max-w-7xl w-full mx-auto">
+          <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col gap-3">
               <div className="relative">
                 <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
@@ -424,7 +424,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {filteredItems.map((item) => {
                 const expInfo = (item.has_expiry === false ? null : getExpiryStatus(item.expiry_date, item.expiry_alert_days));
                 const disabledCard = item.shop_floor_stock <= 0 || expInfo?.expired;
@@ -479,7 +479,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h2 className="font-bold text-base flex items-center gap-2">
@@ -666,7 +666,7 @@ export default function App() {
 
       {/* TAB 2: CATALOG MASTER (ADD, BULK UPLOAD, OR REMOVE) */}
       {activeTab === "catalog" && (
-        <main className="max-w-6xl w-full mx-auto p-6 space-y-6">
+        <main className="max-w-6xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
           {uploadStatus && (
             <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm font-medium flex justify-between items-center">
               <span>{uploadStatus}</span>
@@ -698,8 +698,8 @@ export default function App() {
               </div>
             </div>
 
-            <form onSubmit={handleSaveHsnRule} className="grid grid-cols-12 gap-3 items-end bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
-              <div className="col-span-2">
+            <form onSubmit={handleSaveHsnRule} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
+              <div className="lg:col-span-2">
                 <label className="text-xs font-semibold text-slate-600">HSN Code</label>
                 <input
                   required
@@ -709,7 +709,7 @@ export default function App() {
                   className="w-full mt-1 p-2 border rounded-lg bg-white font-mono"
                 />
               </div>
-              <div className="col-span-4">
+              <div className="sm:col-span-2 lg:col-span-4">
                 <label className="text-xs font-semibold text-slate-600">Category / Notification Note</label>
                 <input
                   placeholder="e.g. Pet Food & Supplements"
@@ -718,7 +718,7 @@ export default function App() {
                   className="w-full mt-1 p-2 border rounded-lg bg-white"
                 />
               </div>
-              <div className="col-span-2">
+              <div className="lg:col-span-2">
                 <label className="text-xs font-semibold text-slate-600">GST Slab (%)</label>
                 <select
                   value={newHsn.gst_rate}
@@ -732,7 +732,7 @@ export default function App() {
                   <option value="28">28%</option>
                 </select>
               </div>
-              <div className="col-span-2">
+              <div className="lg:col-span-2">
                 <label className="text-xs font-semibold text-slate-600">Effective From</label>
                 <input
                   type="date"
@@ -742,7 +742,7 @@ export default function App() {
                   className="w-full mt-1 p-2 border rounded-lg bg-white"
                 />
               </div>
-              <div className="col-span-2">
+              <div className="lg:col-span-2">
                 <button type="submit" className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 px-3 rounded-lg">
                   Save Slab
                 </button>
@@ -750,7 +750,7 @@ export default function App() {
             </form>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-left text-sm min-w-[640px]">
                 <thead className="bg-slate-50 text-slate-600 border-b text-xs uppercase">
                   <tr>
                     <th className="py-2 px-3">HSN Code</th>
@@ -795,10 +795,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-12 gap-6">
-            <form onSubmit={handleCreateProduct} className="col-span-7 bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+            <form onSubmit={handleCreateProduct} className="lg:col-span-7 bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
               <h2 className="font-bold text-lg">Add Single Product & Variant</h2>
-              <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div>
                   <label className="text-xs font-semibold text-slate-600">Product Parent Name</label>
                   <input
@@ -844,7 +844,7 @@ export default function App() {
                     className="w-full mt-1 p-2 border rounded-lg font-mono"
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <label className="text-xs font-semibold text-slate-600">Variant Description</label>
                   <input
                     required
@@ -924,7 +924,7 @@ export default function App() {
               </button>
             </form>
 
-            <div className="col-span-5 bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
               <div className="space-y-3">
                 <h2 className="font-bold text-lg">Bulk Import Catalog (CSV)</h2>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -964,7 +964,7 @@ export default function App() {
                 </button>
               )}
             </div>
-            <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-left text-sm min-w-[640px]">
               <thead className="bg-slate-50 text-slate-600 border-b">
                 <tr>
                   <th className="py-3 px-4 w-10">
@@ -1010,14 +1010,14 @@ export default function App() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </main>
       )}
 
       {/* TAB 3: INVENTORY & WAREHOUSE BINS */}
       {activeTab === "inventory" && (
-        <main className="max-w-6xl w-full mx-auto p-6 space-y-4">
+        <main className="max-w-6xl w-full mx-auto p-3 sm:p-6 space-y-4">
           <div className="bg-white border border-slate-200 px-4 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2 text-slate-700">
               <span className="font-semibold text-slate-900">Expiry Notification Window:</span>
@@ -1129,7 +1129,7 @@ export default function App() {
                 <p className="text-xs text-slate-500">Real-time SKU counts, batch expiry tracking, and supplier restocking</p>
               </div>
             </div>
-            <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-left text-sm min-w-[640px]">
               <thead className="bg-slate-50 text-slate-600 border-b">
                 <tr>
                   <th className="py-3 px-4">SKU</th>
@@ -1246,19 +1246,19 @@ export default function App() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </main>
       )}
 
       {/* TAB 4: CUSTOMERS & LOYALTY */}
       {activeTab === "customers" && (
-        <main className="max-w-5xl w-full mx-auto p-6">
+        <main className="max-w-5xl w-full mx-auto p-3 sm:p-6">
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="p-5 border-b border-slate-100">
               <h2 className="font-bold text-lg">Customer Profiles & Pet Loyalty</h2>
             </div>
-            <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-left text-sm min-w-[640px]">
               <thead className="bg-slate-50 text-slate-600 border-b">
                 <tr>
                   <th className="py-3 px-4">Customer</th>
@@ -1281,15 +1281,15 @@ export default function App() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </main>
       )}
 
       {/* TAB 5: REPORTING & TENDER RECONCILIATION */}
       {activeTab === "reports" && report && (
-        <main className="max-w-6xl w-full mx-auto p-6 space-y-6">
-          <div className="grid grid-cols-4 gap-4">
+        <main className="max-w-6xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div className="bg-white p-5 rounded-xl border shadow-sm">
               <p className="text-xs text-slate-500 uppercase font-semibold">Total Revenue</p>
               <p className="text-2xl font-bold mt-1">₹{report.total_revenue.toFixed(2)}</p>
@@ -1328,7 +1328,7 @@ export default function App() {
                 Export GST CSV
               </a>
             </div>
-            <table className="w-full text-left text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-left text-sm min-w-[640px]">
               <thead className="bg-slate-50 text-slate-600 border-b">
                 <tr>
                   <th className="py-3 px-4">Invoice #</th>
@@ -1364,7 +1364,7 @@ export default function App() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </main>
       )}
