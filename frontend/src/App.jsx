@@ -580,8 +580,13 @@ export default function App() {
                     />
                     <div className="w-1/2">
                       <input
-                        type="date"
+                        type={newCust.pet_birthday ? "date" : "text"}
+                        placeholder="Pet Birthday"
                         title="Pet Birthday"
+                        onFocus={(e) => (e.target.type = "date")}
+                        onBlur={(e) => {
+                          if (!e.target.value) e.target.type = "text";
+                        }}
                         value={newCust.pet_birthday}
                         onChange={(e) => setNewCust({ ...newCust, pet_birthday: e.target.value })}
                         className="w-full p-2 rounded border bg-white text-slate-600"
