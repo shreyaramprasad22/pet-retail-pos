@@ -30,6 +30,15 @@ const formatApiError = (err, fallback) => {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("catalog");
+  const [bdayReminderDays, setBdayReminderDays] = useState(() => {
+    const saved = localStorage.getItem("yw_bday_reminder_days");
+    return saved !== null ? Number(saved) : 7;
+  });
+
+  const updateBdayReminderDays = (days) => {
+    setBdayReminderDays(days);
+    localStorage.setItem("yw_bday_reminder_days", String(days));
+  };
   const [items, setItems] = useState([]);
   const [inventory, setInventory] = useState([]);
   const [customers, setCustomers] = useState([]);
@@ -391,6 +400,24 @@ export default function App() {
     fetchAll();
   };
 
+  const getDaysUntilBirthday = (bdayStr) => {
+    if (!bdayStr) return null;
+    const parts = bdayStr.split("-").map(Number);
+    if (parts.length < 3 || !parts[1] || !parts[2]) return null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let nextBday = new Date(today.getFullYear(), parts[1] - 1, parts[2]);
+    if (nextBday < today) {
+      nextBday = new Date(today.getFullYear() + 1, parts[1] - 1, parts[2]);
+    }
+    return Math.round((nextBday - today) / (1000 * 60 * 60 * 24));
+  };
+
+  const upcomingBirthdays = customers
+    .map((c) => ({ ...c, daysUntil: getDaysUntilBirthday(c.pet_birthday) }))
+    .filter((c) => c.daysUntil !== null && c.daysUntil <= bdayReminderDays)
+    .sort((a, b) => a.daysUntil - b.daysUntil);
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col">
       <header className="bg-slate-900 text-white px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-md">
@@ -425,6 +452,17 @@ export default function App() {
               >
                 <Icon className="w-4 h-4" />
                 {tab.label}
+                {tab.id === "customers" && upcomingBirthdays.length > 0 && (
+                  <span
+                    className={`ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full ${
+                      activeTab === "customers"
+                        ? "bg-slate-950 text-amber-400"
+                        : "bg-rose-500 text-white"
+                    }`}
+                  >
+                    {upcomingBirthdays.length}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -1356,7 +1394,106 @@ export default function App() {
 
       {/* TAB 4: CUSTOMERS & LOYALTY */}
       {activeTab === "customers" && (
-        <main className="max-w-5xl w-full mx-auto p-3 sm:p-6">
+        <main className="max-w-5xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
+          {/* PET BIRTHDAY REMINDERS PANEL */}
+          <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4 sm:p-5 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="font-bold text-base sm:text-lg text-slate-900">
+                    Pet Birthday Reminders
+                  </h2>
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">
+                    {upcomingBirthdays.length} {upcomingBirthdays.length === 1 ? "Pet" : "Pets"}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Automatically flags upcoming pet birthdays so you can send wishes or birthday treat offers.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 self-start sm:self-auto">
+                <label className="text-xs font-semibold text-slate-700 whitespace-nowrap">
+                  Remind me:
+                </label>
+                <select
+                  value={bdayReminderDays}
+                  onChange={(e) => updateBdayReminderDays(Number(e.target.value))}
+                  className="text-xs font-medium border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white text-slate-800"
+                >
+                  <option value={0}>On the birthday (Today)</option>
+                  <option value={1}>1 day ahead</option>
+                  <option value={3}>3 days ahead</option>
+                  <option value={7}>7 days ahead</option>
+                  <option value={14}>14 days ahead</option>
+                  <option value={30}>30 days ahead</option>
+                </select>
+              </div>
+            </div>
+
+            {upcomingBirthdays.length === 0 ? (
+              <p className="mt-3 text-xs text-slate-500 bg-white/70 border border-amber-100 rounded-lg px-3 py-2.5">
+                No pet birthdays falling within {bdayReminderDays === 0 ? "today" : `the next ${bdayReminderDays} day${bdayReminderDays === 1 ? "" : "s"}`}.
+              </p>
+            ) : (
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {upcomingBirthdays.map((petCust) => {
+                  const cleanPhone = (petCust.phone || "").replace(/\D/g, "");
+                  const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+                  const petDisplay = petCust.pet_name || "your pet";
+                  const waMsg = encodeURIComponent(
+                    `Happy Birthday to ${petDisplay} from YoursWaggly! Drop by our store this week for a special birthday treat.`
+                  );
+                  return (
+                    <div
+                      key={petCust.id}
+                      className="bg-white border border-amber-200 rounded-lg p-3 flex flex-col justify-between gap-2 shadow-xs"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-sm text-slate-900">
+                            {petCust.pet_name || "Unnamed Pet"}
+                          </span>
+                          <span
+                            className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                              petCust.daysUntil === 0
+                                ? "bg-rose-100 text-rose-700"
+                                : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            {petCust.daysUntil === 0
+                              ? "Today!"
+                              : petCust.daysUntil === 1
+                              ? "Tomorrow"
+                              : `In ${petCust.daysUntil} days`}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-1">
+                          Parent: <span className="font-medium text-slate-800">{petCust.name}</span> ({petCust.phone})
+                        </p>
+                        <p className="text-[11px] text-slate-500 mt-0.5">
+                          Birthday: {petCust.pet_birthday}
+                          {petCust.pet_notes ? ` • ${petCust.pet_notes}` : ""}
+                        </p>
+                      </div>
+
+                      {waPhone && (
+                        <a
+                          href={`https://wa.me/${waPhone}?text=${waMsg}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 inline-flex items-center justify-center text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 px-3 rounded-lg transition"
+                        >
+                          Send WhatsApp Wish
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div className="p-5 border-b border-slate-100">
               <h2 className="font-bold text-lg">Customer Profiles & Pet Loyalty</h2>
