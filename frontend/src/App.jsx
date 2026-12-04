@@ -30,6 +30,8 @@ const formatApiError = (err, fallback) => {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("catalog");
+  const [editingCustId, setEditingCustId] = useState(null);
+  const [editCustForm, setEditCustForm] = useState({ name: "", phone: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
   const [bdayReminderDays, setBdayReminderDays] = useState(() => {
     const saved = localStorage.getItem("yw_bday_reminder_days");
     return saved !== null ? Number(saved) : 7;
@@ -398,6 +400,35 @@ export default function App() {
   const handleDeleteHsnRule = async (id) => {
     await axios.delete(`${API}/catalog/hsn-rules/${id}`);
     fetchAll();
+  };
+
+  const startEditingCustomer = (c) => {
+    setEditingCustId(c.id);
+    setEditCustForm({
+      name: c.name || "",
+      phone: c.phone || "",
+      state_code: c.state_code || "KA",
+      pet_name: c.pet_name || "",
+      pet_birthday: c.pet_birthday || "",
+      pet_notes: c.pet_notes || "",
+    });
+  };
+
+  const handleSaveCustomerEdit = async (customerId) => {
+    try {
+      await axios.patch(`${API}/customers/${customerId}`, {
+        name: editCustForm.name.trim(),
+        phone: editCustForm.phone.trim(),
+        state_code: editCustForm.state_code.trim().toUpperCase() || "KA",
+        pet_name: editCustForm.pet_name.trim() || null,
+        pet_birthday: editCustForm.pet_birthday || null,
+        pet_notes: editCustForm.pet_notes.trim() || null,
+      });
+      setEditingCustId(null);
+      fetchAll();
+    } catch (err) {
+      alert(err.response?.data?.detail || "Failed to update customer");
+    }
   };
 
   const getDaysUntilBirthday = (bdayStr) => {
@@ -1513,39 +1544,114 @@ export default function App() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {customers.map((c) => (
-                  <tr key={c.id}>
-                    <td className="py-3 px-4 font-semibold">{c.name}</td>
-                    <td className="py-3 px-4">{c.phone}</td>
-                    <td className="py-3 px-4">{c.state_code}</td>
-                    <td className="py-3 px-4 font-medium text-slate-800">{c.pet_name || "—"}</td>
-                    <td className="py-3 px-4 text-slate-600">
-                      {c.pet_birthday ? (
-                        <span className="inline-flex items-center gap-1.5">
-                          {c.pet_birthday}
-                          {new Date(c.pet_birthday).getMonth() === new Date().getMonth() && (
-                            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
-                              B'day Month
-                            </span>
-                          )}
-                        </span>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                    <td className="py-3 px-4 text-slate-600">{c.pet_notes || "—"}</td>
-                    <td className="py-3 px-4 font-bold text-amber-600">{c.loyalty_points} pts</td>
-                    <td className="py-3 px-4 font-semibold">₹{Number(c.lifetime_value).toFixed(2)}</td>
-                    <td className="py-3 px-4 text-right">
-                      <button
-                        onClick={() => handleDeleteCustomer(c.id, c.name)}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" /> Remove
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {customers.map((c) =>
+                  editingCustId === c.id ? (
+                    <tr key={c.id} className="bg-amber-50/60">
+                      <td className="py-2.5 px-3">
+                        <input
+                          value={editCustForm.name}
+                          onChange={(e) => setEditCustForm({ ...editCustForm, name: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border rounded bg-white"
+                          placeholder="Customer Name"
+                        />
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <input
+                          value={editCustForm.phone}
+                          onChange={(e) => setEditCustForm({ ...editCustForm, phone: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border rounded bg-white"
+                          placeholder="Phone"
+                        />
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <input
+                          value={editCustForm.state_code}
+                          onChange={(e) => setEditCustForm({ ...editCustForm, state_code: e.target.value.toUpperCase() })}
+                          className="w-14 px-2 py-1 text-xs border rounded bg-white"
+                          placeholder="KA"
+                        />
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <input
+                          value={editCustForm.pet_name}
+                          onChange={(e) => setEditCustForm({ ...editCustForm, pet_name: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border rounded bg-white"
+                          placeholder="Pet Name"
+                        />
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <input
+                          type="date"
+                          value={editCustForm.pet_birthday}
+                          onChange={(e) => setEditCustForm({ ...editCustForm, pet_birthday: e.target.value })}
+                          className="px-2 py-1 text-xs border rounded bg-white"
+                        />
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <input
+                          value={editCustForm.pet_notes}
+                          onChange={(e) => setEditCustForm({ ...editCustForm, pet_notes: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border rounded bg-white"
+                          placeholder="Breed / Notes"
+                        />
+                      </td>
+                      <td className="py-2.5 px-4 font-bold text-amber-600">{c.loyalty_points} pts</td>
+                      <td className="py-2.5 px-4">₹{Number(c.lifetime_value).toFixed(2)}</td>
+                      <td className="py-2.5 px-4 text-right whitespace-nowrap space-x-1.5">
+                        <button
+                          onClick={() => handleSaveCustomerEdit(c.id)}
+                          className="text-xs font-semibold bg-slate-900 hover:bg-slate-700 text-white px-2.5 py-1 rounded"
+                        >
+                          Save
+                        </button>
+                        <button
+                          onClick={() => setEditingCustId(null)}
+                          className="text-xs font-medium text-slate-600 hover:text-slate-900 px-2 py-1 rounded border bg-white"
+                        >
+                          Cancel
+                        </button>
+                      </td>
+                    </tr>
+                  ) : (
+                    <tr key={c.id}>
+                      <td className="py-3 px-4 font-semibold">{c.name}</td>
+                      <td className="py-3 px-4">{c.phone}</td>
+                      <td className="py-3 px-4">{c.state_code}</td>
+                      <td className="py-3 px-4 font-medium text-slate-800">{c.pet_name || "—"}</td>
+                      <td className="py-3 px-4 text-slate-600">
+                        {c.pet_birthday ? (
+                          <span className="inline-flex items-center gap-1.5">
+                            {c.pet_birthday}
+                            {new Date(c.pet_birthday).getMonth() === new Date().getMonth() && (
+                              <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                                B'day Month
+                              </span>
+                            )}
+                          </span>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
+                      <td className="py-3 px-4 text-slate-600">{c.pet_notes || "—"}</td>
+                      <td className="py-3 px-4 font-bold text-amber-600">{c.loyalty_points} pts</td>
+                      <td className="py-3 px-4">₹{Number(c.lifetime_value).toFixed(2)}</td>
+                      <td className="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+                        <button
+                          onClick={() => startEditingCustomer(c)}
+                          className="text-xs font-medium text-slate-700 hover:text-slate-950 border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => handleDeleteCustomer(c.id)}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" /> Remove
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                )}
               </tbody>
             </table></div>
           </div>
