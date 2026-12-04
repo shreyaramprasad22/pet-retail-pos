@@ -1,3 +1,4 @@
+from datetime import date
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
@@ -11,6 +12,8 @@ class CustomerCreate(BaseModel):
     name: str
     phone: str
     state_code: str = "KA"
+    pet_name: Optional[str] = None
+    pet_birthday: Optional[date] = None
     pet_notes: Optional[str] = None
 
 @router.get("/")

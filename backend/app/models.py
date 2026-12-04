@@ -63,6 +63,8 @@ class Customer(Base):
     state_code = Column(String(5), default="KA")
     loyalty_points = Column(Integer, default=0)
     lifetime_value = Column(Numeric(12, 2), default=0.00)
+    pet_name = Column(String(100), nullable=True)
+    pet_birthday = Column(Date, nullable=True)
     pet_notes = Column(Text, nullable=True)
 
 class Invoice(Base):

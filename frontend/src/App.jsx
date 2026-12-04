@@ -47,7 +47,7 @@ export default function App() {
 
   // New Customer State
   const [showCustForm, setShowCustForm] = useState(false);
-  const [newCust, setNewCust] = useState({ name: "", phone: "", state_code: "KA", pet_notes: "" });
+  const [newCust, setNewCust] = useState({ name: "", phone: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
 
   // Catalog Master State
   const [newProduct, setNewProduct] = useState({
@@ -203,8 +203,13 @@ export default function App() {
   const handleAddCustomer = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${API}/customers/`, newCust);
-      setNewCust({ name: "", phone: "", state_code: "KA", pet_notes: "" });
+      const res = await axios.post(`${API}/customers/`, {
+        ...newCust,
+        pet_name: newCust.pet_name.trim() || null,
+        pet_birthday: newCust.pet_birthday || null,
+        pet_notes: newCust.pet_notes.trim() || null,
+      });
+      setNewCust({ name: "", phone: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
       setShowCustForm(false);
       await fetchAll();
       setSelectedCustomerId(res.data.id);
@@ -566,8 +571,25 @@ export default function App() {
                       className="w-1/3 p-2 rounded border bg-white"
                     />
                   </div>
+                  <div className="flex gap-2">
+                    <input
+                      placeholder="Pet Name (e.g. Bruno)"
+                      value={newCust.pet_name}
+                      onChange={(e) => setNewCust({ ...newCust, pet_name: e.target.value })}
+                      className="w-1/2 p-2 rounded border bg-white"
+                    />
+                    <div className="w-1/2">
+                      <input
+                        type="date"
+                        title="Pet Birthday"
+                        value={newCust.pet_birthday}
+                        onChange={(e) => setNewCust({ ...newCust, pet_birthday: e.target.value })}
+                        className="w-full p-2 rounded border bg-white text-slate-600"
+                      />
+                    </div>
+                  </div>
                   <input
-                    placeholder="Pet Notes (e.g. Shih Tzu puppy)"
+                    placeholder="Pet Breed / Notes (e.g. Shih Tzu puppy)"
                     value={newCust.pet_notes}
                     onChange={(e) => setNewCust({ ...newCust, pet_notes: e.target.value })}
                     className="w-full p-2 rounded border bg-white"
@@ -1340,7 +1362,9 @@ export default function App() {
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Phone</th>
                   <th className="py-3 px-4">State</th>
-                  <th className="py-3 px-4">Pet Profile</th>
+                  <th className="py-3 px-4">Pet Name</th>
+                  <th className="py-3 px-4">Pet Birthday</th>
+                  <th className="py-3 px-4">Breed / Notes</th>
                   <th className="py-3 px-4">Loyalty Points</th>
                   <th className="py-3 px-4">Lifetime Value</th>
                   <th className="py-3 px-4 text-right">Action</th>
@@ -1352,6 +1376,21 @@ export default function App() {
                     <td className="py-3 px-4 font-semibold">{c.name}</td>
                     <td className="py-3 px-4">{c.phone}</td>
                     <td className="py-3 px-4">{c.state_code}</td>
+                    <td className="py-3 px-4 font-medium text-slate-800">{c.pet_name || "—"}</td>
+                    <td className="py-3 px-4 text-slate-600">
+                      {c.pet_birthday ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          {c.pet_birthday}
+                          {new Date(c.pet_birthday).getMonth() === new Date().getMonth() && (
+                            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                              B'day Month
+                            </span>
+                          )}
+                        </span>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
                     <td className="py-3 px-4 text-slate-600">{c.pet_notes || "—"}</td>
                     <td className="py-3 px-4 font-bold text-amber-600">{c.loyalty_points} pts</td>
                     <td className="py-3 px-4 font-semibold">₹{Number(c.lifetime_value).toFixed(2)}</td>

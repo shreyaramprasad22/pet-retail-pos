@@ -1,3 +1,4 @@
+from sqlalchemy import text
 import os
 import threading
 import time
@@ -8,6 +9,9 @@ from .routers import catalog, inventory, pos, customers, reports
 from .routers.catalog import sync_gst_policies_from_feed
 
 Base.metadata.create_all(bind=engine)
+with engine.begin() as conn:
+    conn.execute(text("ALTER TABLE customers ADD COLUMN IF NOT EXISTS pet_name VARCHAR(100)"))
+    conn.execute(text("ALTER TABLE customers ADD COLUMN IF NOT EXISTS pet_birthday DATE"))
 app = FastAPI(title="Pet Retail POS API")
 
 cors_origins = [
