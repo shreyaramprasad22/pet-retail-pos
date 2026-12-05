@@ -2,8 +2,11 @@ from sqlalchemy import text
 import os
 import threading
 import time
-from fastapi import FastAPI
+import hmac
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 from .database import Base, engine, SessionLocal
 from .routers import catalog, inventory, pos, customers, reports
 from .routers.catalog import sync_gst_policies_from_feed
@@ -30,6 +33,30 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def require_admin_password(request: Request, call_next):
+    if request.method == "OPTIONS" or request.url.path in ("/", "/docs", "/openapi.json", "/redoc", "/api/v1/auth/verify"):
+        return await call_next(request)
+    admin_pw = os.getenv("ADMIN_PASSWORD", "").strip()
+    if admin_pw:
+        provided = request.headers.get("X-Admin-Password", "")
+        if not hmac.compare_digest(provided, admin_pw):
+            return JSONResponse(status_code=401, content={"detail": "Invalid or missing admin password"})
+    return await call_next(request)
+
+class AdminVerifyRequest(BaseModel):
+    password: str
+
+@app.post("/api/v1/auth/verify")
+def verify_admin_password(payload: AdminVerifyRequest):
+    admin_pw = os.getenv("ADMIN_PASSWORD", "").strip()
+    if not admin_pw:
+        return {"authenticated": True, "password_required": False}
+    if not hmac.compare_digest(payload.password, admin_pw):
+        raise HTTPException(status_code=401, detail="Incorrect admin password")
+    return {"authenticated": True, "password_required": True}
+
 
 app.include_router(catalog.router)
 app.include_router(inventory.router)

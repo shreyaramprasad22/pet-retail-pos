@@ -3,7 +3,7 @@ import axios from "axios";
 import {
   ShoppingCart, Package, Users, BarChart3, Search, Plus, Minus,
   Trash2, CheckCircle2, ArrowRightLeft, CreditCard, Banknote, Smartphone,
-  PawPrint, FolderPlus, Upload, Download
+  PawPrint, FolderPlus, Upload, Download, Lock, LogOut
 } from "lucide-react";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
@@ -29,6 +29,11 @@ const formatApiError = (err, fallback) => {
 };
 
 export default function App() {
+  const [adminPassword, setAdminPassword] = useState(() => localStorage.getItem("yw_admin_password") || "");
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [authChecking, setAuthChecking] = useState(true);
+  const [loginInput, setLoginInput] = useState("");
+  const [loginError, setLoginError] = useState("");
   const [activeTab, setActiveTab] = useState("catalog");
   const [editingCustId, setEditingCustId] = useState(null);
   const [editCustForm, setEditCustForm] = useState({ name: "", phone: "", email: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
@@ -110,8 +115,76 @@ export default function App() {
   };
 
   useEffect(() => {
-    fetchAll();
+    const reqInterceptor = axios.interceptors.request.use((config) => {
+      const savedPw = localStorage.getItem("yw_admin_password") || "";
+      if (savedPw) {
+        config.headers = config.headers || {};
+        config.headers["X-Admin-Password"] = savedPw;
+      }
+      return config;
+    });
+
+    const resInterceptor = axios.interceptors.response.use(
+      (res) => res,
+      (err) => {
+        if (err?.response?.status === 401 && !err.config?.url?.includes("/auth/verify")) {
+          localStorage.removeItem("yw_admin_password");
+          setAdminPassword("");
+          setIsUnlocked(false);
+        }
+        return Promise.reject(err);
+      }
+    );
+
+    const checkAuth = async () => {
+      try {
+        const savedPw = localStorage.getItem("yw_admin_password") || "";
+        const res = await axios.post(`${API}/auth/verify`, { password: savedPw });
+        if (res.data?.authenticated) {
+          setIsUnlocked(true);
+          fetchAll();
+        }
+      } catch {
+        localStorage.removeItem("yw_admin_password");
+        setAdminPassword("");
+        setIsUnlocked(false);
+      } finally {
+        setAuthChecking(false);
+      }
+    };
+
+    checkAuth();
+
+    return () => {
+      axios.interceptors.request.eject(reqInterceptor);
+      axios.interceptors.response.eject(resInterceptor);
+    };
   }, []);
+
+  const handleAdminLogin = async (e) => {
+    e.preventDefault();
+    setLoginError("");
+    try {
+      const res = await axios.post(`${API}/auth/verify`, { password: loginInput });
+      if (res.data?.authenticated) {
+        localStorage.setItem("yw_admin_password", loginInput);
+        setAdminPassword(loginInput);
+        setLoginInput("");
+        setIsUnlocked(true);
+        fetchAll();
+      }
+    } catch (err) {
+      setLoginError(formatApiError(err, "Incorrect admin password."));
+    }
+  };
+
+  const handleAdminLock = () => {
+    localStorage.removeItem("yw_admin_password");
+    setAdminPassword("");
+    setIsUnlocked(false);
+    setLoginInput("");
+    setLoginError("");
+  };
 
   const getExpiryStatus = (expiryDate, customDays = null) => {
     if (!expiryDate) return null;
@@ -452,6 +525,62 @@ export default function App() {
     .filter((c) => c.daysUntil !== null && c.daysUntil <= bdayReminderDays)
     .sort((a, b) => a.daysUntil - b.daysUntil);
 
+  if (authChecking) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center">
+        <div className="flex items-center gap-3 text-slate-300 text-sm">
+          <PawPrint className="w-5 h-5 text-amber-500 animate-pulse" />
+          <span>Verifying YoursWaggly Terminal Access...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isUnlocked) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
+        <div className="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-200">
+          <div className="flex flex-col items-center text-center mb-6">
+            <div className="bg-amber-500 p-3 rounded-xl text-slate-950 mb-3 shadow-sm">
+              <Lock className="w-6 h-6" />
+            </div>
+            <h1 className="text-xl font-bold text-slate-900">YoursWaggly Admin</h1>
+            <p className="text-xs text-slate-500 mt-1">
+              Enter your admin password to unlock POS, Inventory & Customer records
+            </p>
+          </div>
+
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div>
+              <input
+                type="password"
+                required
+                autoFocus
+                placeholder="Admin Password"
+                value={loginInput}
+                onChange={(e) => setLoginInput(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+
+            {loginError && (
+              <p className="text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                {loginError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-lg text-sm transition"
+            >
+              Unlock Terminal
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col">
       <header className="bg-slate-900 text-white px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-md">
@@ -500,6 +629,16 @@ export default function App() {
               </button>
             );
           })}
+          {adminPassword && (
+            <button
+              onClick={handleAdminLock}
+              title="Lock POS Terminal"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-rose-300 hover:bg-rose-950/60 hover:text-rose-200 border border-rose-800/60 transition"
+            >
+              <LogOut className="w-4 h-4" />
+              Lock
+            </button>
+          )}
         </nav>
       </header>
 
