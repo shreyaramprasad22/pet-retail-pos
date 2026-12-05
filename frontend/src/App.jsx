@@ -31,7 +31,7 @@ const formatApiError = (err, fallback) => {
 export default function App() {
   const [activeTab, setActiveTab] = useState("catalog");
   const [editingCustId, setEditingCustId] = useState(null);
-  const [editCustForm, setEditCustForm] = useState({ name: "", phone: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
+  const [editCustForm, setEditCustForm] = useState({ name: "", phone: "", email: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
   const [bdayReminderDays, setBdayReminderDays] = useState(() => {
     const saved = localStorage.getItem("yw_bday_reminder_days");
     return saved !== null ? Number(saved) : 7;
@@ -58,7 +58,7 @@ export default function App() {
 
   // New Customer State
   const [showCustForm, setShowCustForm] = useState(false);
-  const [newCust, setNewCust] = useState({ name: "", phone: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
+  const [newCust, setNewCust] = useState({ name: "", phone: "", email: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
 
   // Catalog Master State
   const [newProduct, setNewProduct] = useState({
@@ -216,11 +216,12 @@ export default function App() {
     try {
       const res = await axios.post(`${API}/customers/`, {
         ...newCust,
+        email: newCust.email.trim() || null,
         pet_name: newCust.pet_name.trim() || null,
         pet_birthday: newCust.pet_birthday || null,
         pet_notes: newCust.pet_notes.trim() || null,
       });
-      setNewCust({ name: "", phone: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
+      setNewCust({ name: "", phone: "", email: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
       setShowCustForm(false);
       await fetchAll();
       setSelectedCustomerId(res.data.id);
@@ -407,6 +408,7 @@ export default function App() {
     setEditCustForm({
       name: c.name || "",
       phone: c.phone || "",
+      email: c.email || "",
       state_code: c.state_code || "KA",
       pet_name: c.pet_name || "",
       pet_birthday: c.pet_birthday || "",
@@ -419,6 +421,7 @@ export default function App() {
       await axios.patch(`${API}/customers/${customerId}`, {
         name: editCustForm.name.trim(),
         phone: editCustForm.phone.trim(),
+        email: editCustForm.email.trim() || null,
         state_code: editCustForm.state_code.trim().toUpperCase() || "KA",
         pet_name: editCustForm.pet_name.trim() || null,
         pet_birthday: editCustForm.pet_birthday || null,
@@ -640,6 +643,13 @@ export default function App() {
                       className="w-1/3 p-2 rounded border bg-white"
                     />
                   </div>
+                  <input
+                    type="email"
+                    placeholder="Email (for auto birthday wishes)"
+                    value={newCust.email}
+                    onChange={(e) => setNewCust({ ...newCust, email: e.target.value })}
+                    className="w-full p-2 rounded border bg-white"
+                  />
                   <div className="flex gap-2">
                     <input
                       placeholder="Pet Name (e.g. Bruno)"
@@ -1459,6 +1469,20 @@ export default function App() {
                   <option value={14}>14 days ahead</option>
                   <option value={30}>30 days ahead</option>
                 </select>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const res = await axios.post(`${API}/customers/send-birthday-emails?reminder_days=${bdayReminderDays}`);
+                      alert(res.data.message);
+                    } catch (err) {
+                      alert(formatApiError(err, "Could not send birthday emails."));
+                    }
+                  }}
+                  className="text-xs font-semibold bg-slate-900 hover:bg-slate-700 text-white px-2.5 py-1 rounded-lg"
+                >
+                  Send Auto-Emails Now
+                </button>
               </div>
             </div>
 
@@ -1534,6 +1558,7 @@ export default function App() {
                 <tr>
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">Phone</th>
+                  <th className="py-3 px-4">Email</th>
                   <th className="py-3 px-4">State</th>
                   <th className="py-3 px-4">Pet Name</th>
                   <th className="py-3 px-4">Pet Birthday</th>
@@ -1561,6 +1586,15 @@ export default function App() {
                           onChange={(e) => setEditCustForm({ ...editCustForm, phone: e.target.value })}
                           className="w-full px-2 py-1 text-xs border rounded bg-white"
                           placeholder="Phone"
+                        />
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <input
+                          type="email"
+                          value={editCustForm.email}
+                          onChange={(e) => setEditCustForm({ ...editCustForm, email: e.target.value })}
+                          className="w-full px-2 py-1 text-xs border rounded bg-white"
+                          placeholder="Email"
                         />
                       </td>
                       <td className="py-2.5 px-3">
@@ -1616,6 +1650,7 @@ export default function App() {
                     <tr key={c.id}>
                       <td className="py-3 px-4 font-semibold">{c.name}</td>
                       <td className="py-3 px-4">{c.phone}</td>
+                      <td className="py-3 px-4 text-slate-600">{c.email || "—"}</td>
                       <td className="py-3 px-4">{c.state_code}</td>
                       <td className="py-3 px-4 font-medium text-slate-800">{c.pet_name || "—"}</td>
                       <td className="py-3 px-4 text-slate-600">

@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import Date, Date, Column, Integer, String, Boolean, Numeric, ForeignKey, DateTime, Enum, Text
+from sqlalchemy import Date, Column, Integer, String, Boolean, Numeric, ForeignKey, DateTime, Enum, Text
 from sqlalchemy.orm import relationship
 from .database import Base
 import enum
@@ -66,6 +66,8 @@ class Customer(Base):
     pet_name = Column(String(100), nullable=True)
     pet_birthday = Column(Date, nullable=True)
     pet_notes = Column(Text, nullable=True)
+    email = Column(String(150), nullable=True)
+    last_birthday_wish_year = Column(Integer, nullable=True)
 
 class Invoice(Base):
     __tablename__ = "invoices"
