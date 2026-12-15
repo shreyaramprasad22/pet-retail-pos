@@ -1783,7 +1783,7 @@ export default function App() {
 
       {/* TAB 4: CUSTOMERS & LOYALTY */}
       {activeTab === "customers" && (
-        <main className="max-w-5xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
+        <main className="max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
           {/* DISCOUNT & COUPON MANAGEMENT PANEL */}
           <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1814,29 +1814,29 @@ export default function App() {
               </button>
             </div>
 
-            <form onSubmit={handleCreateCoupon} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Coupon Code (or blank to auto)</label>
+            <form onSubmit={handleCreateCoupon} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div className="lg:col-span-3">
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Coupon Code (blank to auto)</label>
                 <input
                   type="text"
                   placeholder="e.g. WAGTIRE15"
                   value={newCoupon.code}
                   onChange={(e) => setNewCoupon({ ...newCoupon, code: e.target.value.toUpperCase() })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs uppercase font-semibold"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs uppercase font-semibold"
                 />
               </div>
-              <div>
+              <div className="lg:col-span-2">
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">Discount Type</label>
                 <select
                   value={newCoupon.discount_type}
                   onChange={(e) => setNewCoupon({ ...newCoupon, discount_type: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium"
                 >
                   <option value="PERCENT">Percentage (%)</option>
                   <option value="FLAT">Flat Amount (₹)</option>
                 </select>
               </div>
-              <div>
+              <div className="lg:col-span-2">
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                   {newCoupon.discount_type === "PERCENT" ? "Discount (%)" : "Discount (₹)"}
                 </label>
@@ -1847,64 +1847,64 @@ export default function App() {
                   required
                   value={newCoupon.discount_value}
                   onChange={(e) => setNewCoupon({ ...newCoupon, discount_value: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold"
                 />
               </div>
-              <div>
+              <div className="lg:col-span-2">
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">Min Bill Subtotal (₹)</label>
                 <input
                   type="number"
                   min="0"
                   value={newCoupon.min_order_amount}
                   onChange={(e) => setNewCoupon({ ...newCoupon, min_order_amount: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
                 />
               </div>
-              <div>
+              <div className="lg:col-span-3">
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">Valid Until (Optional)</label>
                 <input
                   type="date"
                   value={newCoupon.valid_until}
                   onChange={(e) => setNewCoupon({ ...newCoupon, valid_until: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  className="w-full min-w-[160px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
                 />
               </div>
-              <div className="flex flex-col justify-end">
-                <button
-                  type="submit"
-                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition"
-                >
-                  + Create Coupon
-                </button>
-              </div>
-              <div className="sm:col-span-2 lg:col-span-4">
+              <div className="sm:col-span-2 lg:col-span-5">
                 <input
                   type="text"
                   placeholder="Campaign / Offer Note (e.g. Pet Birthday 15% Treat, First Visit Offer)"
                   value={newCoupon.description}
                   onChange={(e) => setNewCoupon({ ...newCoupon, description: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
                 />
               </div>
-              <div>
+              <div className="lg:col-span-2">
                 <input
                   type="number"
                   min="0"
                   placeholder="Max Cap ₹ (optional)"
                   value={newCoupon.max_discount_amount}
                   onChange={(e) => setNewCoupon({ ...newCoupon, max_discount_amount: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
                 />
               </div>
-              <div>
+              <div className="lg:col-span-2">
                 <input
                   type="number"
                   min="1"
                   placeholder="Usage Limit (optional)"
                   value={newCoupon.usage_limit}
                   onChange={(e) => setNewCoupon({ ...newCoupon, usage_limit: e.target.value })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
                 />
+              </div>
+              <div className="lg:col-span-3 flex items-center">
+                <button
+                  type="submit"
+                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 px-4 rounded-lg text-xs transition"
+                >
+                  + Create Coupon
+                </button>
               </div>
             </form>
 
