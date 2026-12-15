@@ -102,3 +102,39 @@ def _birthday_email_auto_loop():
 def start_birthday_email_worker():
     t = threading.Thread(target=_birthday_email_auto_loop, daemon=True)
     t.start()
+
+from decimal import Decimal
+from .database import SessionLocal
+from .models import DiscountCoupon
+
+def _seed_default_coupons():
+    db = SessionLocal()
+    try:
+        defaults = [
+            {
+                "code": "WELCOME10",
+                "description": "Welcome 10% Off (up to ₹250) on orders above ₹500",
+                "discount_type": "PERCENT",
+                "discount_value": Decimal("10.00"),
+                "min_order_amount": Decimal("500.00"),
+                "max_discount_amount": Decimal("250.00"),
+                "is_active": True,
+            },
+            {
+                "code": "PAWBDAY15",
+                "description": "Pet Birthday Special - 15% Off (up to ₹300)",
+                "discount_type": "PERCENT",
+                "discount_value": Decimal("15.00"),
+                "min_order_amount": Decimal("0.00"),
+                "max_discount_amount": Decimal("300.00"),
+                "is_active": True,
+            },
+        ]
+        for item in defaults:
+            if not db.query(DiscountCoupon).filter(DiscountCoupon.code == item["code"]).first():
+                db.add(DiscountCoupon(**item))
+        db.commit()
+    finally:
+        db.close()
+
+_seed_default_coupons()
