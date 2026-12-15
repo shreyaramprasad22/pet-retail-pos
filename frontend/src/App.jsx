@@ -265,6 +265,25 @@ export default function App() {
     setDiscount(Math.min(Number(calc.toFixed(2)), subtotal + totalTax));
   }, [subtotal, totalTax, appliedCoupon, cart.length]);
 
+  useEffect(() => {
+    const codeClean = couponInput.trim().toUpperCase();
+    if (!codeClean) {
+      if (appliedCoupon) {
+        setAppliedCoupon(null);
+        setDiscount(0);
+      }
+      setCouponMsg("");
+      return;
+    }
+    if (appliedCoupon && appliedCoupon.code === codeClean) return;
+    if (cart.length === 0) return;
+
+    const timer = setTimeout(() => {
+      handleApplyCoupon(codeClean);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [couponInput, cart.length]);
+
   const handleApplyCoupon = async (codeOverride = null) => {
     const codeToTry = (codeOverride ?? couponInput).trim().toUpperCase();
     if (!codeToTry) return;
