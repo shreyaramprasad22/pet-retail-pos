@@ -1868,7 +1868,7 @@ export default function App() {
               </div>
               <a
                 href={`${API}/reports/export-csv`}
-                download="yourswaggly_gst_sales_report.csv"
+                download="wagtire_global_llp_gst_sales_report.csv"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg shadow-sm"
               >
                 Export GST CSV

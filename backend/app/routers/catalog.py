@@ -303,7 +303,7 @@ def sync_gst_policies_from_feed(db: Session):
 
     if GST_POLICY_FEED_URL:
         try:
-            req = urllib.request.Request(GST_POLICY_FEED_URL, headers={"User-Agent": "YoursWaggly-POS/1.0"})
+            req = urllib.request.Request(GST_POLICY_FEED_URL, headers={"User-Agent": "WagtireGlobalLLP-POS/1.0"})
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 if isinstance(data, list) and data:

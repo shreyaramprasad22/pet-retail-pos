@@ -108,7 +108,7 @@ def export_sales_csv(db: Session = Depends(get_db)):
     return StreamingResponse(
         iter([output.getvalue()]),
         media_type="text/csv",
-        headers={"Content-Disposition": "attachment; filename=yourswaggly_gst_sales_report.csv"},
+        headers={"Content-Disposition": "attachment; filename=wagtire_global_llp_gst_sales_report.csv"},
     )
 
 
@@ -127,7 +127,7 @@ def download_invoice_pdf(invoice_number: str, db: Session = Depends(get_db)):
 
     # Store Header
     c.setFont("Helvetica-Bold", 18)
-    c.drawString(40, height - 50, "YoursWaggly Pet Retail")
+    c.drawString(40, height - 50, "Wagtire Global LLP")
     c.setFont("Helvetica", 9)
     c.drawString(40, height - 65, "Tax Invoice (GST Compliant) | Bengaluru, Karnataka (State Code: 29)")
     c.drawString(40, height - 78, "GSTIN: 29AABCY1234F1Z5 | Phone: +91-80-4123-4567")
@@ -202,7 +202,7 @@ def download_invoice_pdf(invoice_number: str, db: Session = Depends(get_db)):
     c.drawRightString(width - 45, y - 4, f"Rs. {float(inv.grand_total):.2f}")
 
     c.setFont("Helvetica-Oblique", 8)
-    c.drawString(40, 50, "Thank you for shopping at YoursWaggly! Computer-generated GST Tax Invoice.")
+    c.drawString(40, 50, "Thank you for shopping at Wagtire Global LLP! Computer-generated GST Tax Invoice.")
 
     c.save()
     buffer.seek(0)
