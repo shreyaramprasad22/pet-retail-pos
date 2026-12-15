@@ -530,7 +530,7 @@ export default function App() {
       <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center">
         <div className="flex items-center gap-3 text-slate-300 text-sm">
           <PawPrint className="w-5 h-5 text-amber-500 animate-pulse" />
-          <span>Verifying YoursWaggly Terminal Access...</span>
+          <span>Verifying Wagtire Global LLP Terminal Access...</span>
         </div>
       </div>
     );
@@ -544,7 +544,7 @@ export default function App() {
             <div className="bg-amber-500 p-3 rounded-xl text-slate-950 mb-3 shadow-sm">
               <Lock className="w-6 h-6" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900">YoursWaggly Admin</h1>
+            <h1 className="text-xl font-bold text-slate-900">Wagtire Global LLP Admin</h1>
             <p className="text-xs text-slate-500 mt-1">
               Enter your admin password to unlock POS, Inventory & Customer records
             </p>
@@ -589,7 +589,7 @@ export default function App() {
             <PawPrint className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="font-bold text-lg leading-tight">YoursWaggly</h1>
+            <h1 className="font-bold text-lg leading-tight">Wagtire Global LLP</h1>
             <p className="text-xs text-slate-400">Unified Store & Warehouse Terminal</p>
           </div>
         </div>
@@ -1636,7 +1636,7 @@ export default function App() {
                   const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
                   const petDisplay = petCust.pet_name || "your pet";
                   const waMsg = encodeURIComponent(
-                    `Happy Birthday to ${petDisplay} from YoursWaggly! Drop by our store this week for a special birthday treat.`
+                    `Happy Birthday to ${petDisplay} from Wagtire Global LLP! Drop by our store this week for a special birthday treat.`
                   );
                   return (
                     <div

@@ -179,3 +179,848 @@ INFO:     127.0.0.1:50705 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
 INFO:     127.0.0.1:50704 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
 INFO:     127.0.0.1:50702 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
 INFO:     127.0.0.1:50701 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/app/database.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [39678]
+INFO:     Started server process [62334]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/app/main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [62334]
+INFO:     Started server process [65710]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/app/main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [65710]
+INFO:     Started server process [73400]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/app/routers/reports.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [73400]
+INFO:     Started server process [76809]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:55112 - "OPTIONS /api/v1/catalog/items/bulk-delete HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55112 - "POST /api/v1/catalog/items/bulk-delete HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55121 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55118 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55119 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55120 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55113 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55112 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "OPTIONS /api/v1/reports/invoices/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "DELETE /api/v1/reports/invoices/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55131 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55130 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55128 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55129 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55127 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "OPTIONS /api/v1/reports/invoices/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55127 - "DELETE /api/v1/reports/invoices/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55131 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55130 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55129 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55128 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55127 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55127 - "OPTIONS /api/v1/reports/invoices/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "DELETE /api/v1/reports/invoices/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55131 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55128 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55130 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55129 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55127 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "OPTIONS /api/v1/reports/invoices/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55127 - "DELETE /api/v1/reports/invoices/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55131 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55129 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55128 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55130 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55127 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55132 - "POST /api/v1/catalog/items/bulk-delete HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55137 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55132 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55134 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55133 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55136 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55135 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/app/routers/customers.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [76809]
+INFO:     Started server process [5450]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:55158 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55158 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55153 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55154 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55155 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55157 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55153 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55156 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55154 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55155 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55157 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55156 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55165 - "OPTIONS /api/v1/customers/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55165 - "DELETE /api/v1/customers/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55170 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55165 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55166 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55169 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55167 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55168 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55168 - "OPTIONS /api/v1/customers/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55167 - "DELETE /api/v1/customers/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55170 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55169 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55165 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55168 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55167 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55166 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55171 - "OPTIONS /api/v1/customers/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55171 - "DELETE /api/v1/customers/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55176 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55173 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55172 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55175 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55174 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55171 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55171 - "OPTIONS /api/v1/customers/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55174 - "DELETE /api/v1/customers/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55176 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55175 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55171 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55174 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55173 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55172 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55226 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55221 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55222 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55223 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55226 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55225 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55224 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55223 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55221 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55222 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55225 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55224 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55242 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55242 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55238 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55239 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55237 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55241 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55239 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55237 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55241 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55240 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55241 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55238 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55263 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55263 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55259 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55258 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55260 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55262 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55261 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55258 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55260 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55259 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55261 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55262 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55313 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55313 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55310 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55309 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55308 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55311 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55309 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55310 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55308 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55312 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55311 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55368 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55368 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55365 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55364 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55363 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55367 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55365 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55364 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55363 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55366 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55367 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55366 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55431 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55431 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55428 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55426 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55427 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55430 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55430 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55429 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55430 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55426 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55427 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55428 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56466 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56466 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56462 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56463 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56461 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56461 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56465 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56464 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56465 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56464 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56462 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56463 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56535 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56535 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56532 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56531 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56534 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56533 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56533 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56534 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56532 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56531 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56558 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56553 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56558 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56555 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56557 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56556 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56554 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56553 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56557 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56555 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56556 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56858 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56855 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56854 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56853 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56857 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56856 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56856 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56854 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56853 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56855 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56857 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57609 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57609 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57605 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57604 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57606 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57607 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57608 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57605 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57604 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57607 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57608 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57606 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57702 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57702 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57698 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57697 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57699 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57700 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57701 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57700 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57701 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57697 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57698 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57699 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57760 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57756 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57755 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57757 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57760 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57759 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57758 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57755 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57756 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57757 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57759 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57758 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58046 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58045 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58044 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58047 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58046 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58045 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58044 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58047 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58048 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58048 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58065 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58066 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58069 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58064 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58068 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58069 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58065 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58066 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58067 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58068 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58064 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58670 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58670 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58666 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58667 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58665 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58668 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58669 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58666 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58665 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58669 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58668 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58667 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58736 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58736 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58733 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58732 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58731 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58734 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58735 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58732 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58731 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58735 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58733 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58734 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59030 - "POST /api/v1/catalog/hsn-rules/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59030 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59035 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59031 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59032 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59034 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59051 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59048 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59047 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59046 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59050 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59051 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59048 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59047 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59046 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59050 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59049 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59055 - "OPTIONS /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59055 - "POST /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59059 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59056 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59058 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59057 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59055 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59060 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59061 - "POST /api/v1/catalog/bulk-upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59066 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59063 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59065 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59064 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59062 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59061 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59069 - "OPTIONS /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59069 - "POST /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59074 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59071 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59073 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59072 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59070 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59069 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59075 - "OPTIONS /api/v1/pos/checkout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59075 - "POST /api/v1/pos/checkout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59080 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59077 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59079 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59078 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59076 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59075 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59083 - "GET /api/v1/reports/export-csv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59084 - "GET /api/v1/reports/invoice/INV-20261201-5FDB60/pdf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59087 - "OPTIONS /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59087 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59089 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59091 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59090 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59088 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59087 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59099 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59096 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59098 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59097 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59095 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59099 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59097 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59096 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59098 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59095 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59099 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59098 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59097 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59096 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59095 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59099 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59098 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59096 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59097 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59095 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "OPTIONS /api/v1/inventory/receive-stock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59095 - "POST /api/v1/inventory/receive-stock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59099 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59097 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59096 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59098 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59094 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59095 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59102 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59103 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59104 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59101 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59103 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59104 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59102 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59101 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59102 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59103 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59104 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59101 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59105 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59102 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59104 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59103 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59101 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59100 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59106 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59111 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59108 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59110 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59109 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59107 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59106 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59112 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59117 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59114 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59116 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59115 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59113 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59112 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59112 - "PATCH /api/v1/inventory/variant/64/expiry-alert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59117 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59114 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59115 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59116 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59113 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59112 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59125 - "POST /api/v1/inventory/receive-stock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59130 - "GET /api/v1/catalog/hsn-rules/sync-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59129 - "GET /api/v1/catalog/hsn-rules HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59127 - "GET /api/v1/customers/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59128 - "GET /api/v1/reports/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59126 - "GET /api/v1/inventory/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59125 - "GET /api/v1/catalog/items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59134 - "GET /api/v1/reports/invoice/INV-20261201-5FDB60/pdf HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/app/models.py', 'backend/app/main.py', 'backend/app/routers/customers.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5450]
+Process SpawnProcess-9:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 97, in _serve
+    config.load()
+    ~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 511, in load
+    self.loaded_app = self.load_app()
+                      ~~~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 434, in load_app
+    return import_from_string(self.app)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/main.py", line 8, in <module>
+    from .routers import catalog, inventory, pos, customers, reports
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/routers/catalog.py", line 8, in <module>
+    from ..models import Product, ProductVariant, InventoryStock, StorageLocation, LocationType, InvoiceItem
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 58, in <module>
+    class Customer(Base):
+    ...<9 lines>...
+        pet_notes = Column(Text, nullable=True)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 67, in Customer
+    pet_birthday = Column(Date, nullable=True)
+                          ^^^^
+NameError: name 'Date' is not defined
+WARNING:  WatchFiles detected changes in 'backend/app/routers/customers.py'. Reloading...
+Process SpawnProcess-10:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 97, in _serve
+    config.load()
+    ~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 511, in load
+    self.loaded_app = self.load_app()
+                      ~~~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 434, in load_app
+    return import_from_string(self.app)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/main.py", line 8, in <module>
+    from .routers import catalog, inventory, pos, customers, reports
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/routers/catalog.py", line 8, in <module>
+    from ..models import Product, ProductVariant, InventoryStock, StorageLocation, LocationType, InvoiceItem
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 58, in <module>
+    class Customer(Base):
+    ...<9 lines>...
+        pet_notes = Column(Text, nullable=True)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 67, in Customer
+    pet_birthday = Column(Date, nullable=True)
+                          ^^^^
+NameError: name 'Date' is not defined
+WARNING:  WatchFiles detected changes in 'backend/app/routers/customers.py'. Reloading...
+Process SpawnProcess-11:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 97, in _serve
+    config.load()
+    ~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 511, in load
+    self.loaded_app = self.load_app()
+                      ~~~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 434, in load_app
+    return import_from_string(self.app)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/main.py", line 8, in <module>
+    from .routers import catalog, inventory, pos, customers, reports
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/routers/catalog.py", line 8, in <module>
+    from ..models import Product, ProductVariant, InventoryStock, StorageLocation, LocationType, InvoiceItem
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 58, in <module>
+    class Customer(Base):
+    ...<9 lines>...
+        pet_notes = Column(Text, nullable=True)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 67, in Customer
+    pet_birthday = Column(Date, nullable=True)
+                          ^^^^
+NameError: name 'Date' is not defined
+WARNING:  WatchFiles detected changes in 'backend/app/routers/customers.py'. Reloading...
+Process SpawnProcess-12:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 97, in _serve
+    config.load()
+    ~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 511, in load
+    self.loaded_app = self.load_app()
+                      ~~~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 434, in load_app
+    return import_from_string(self.app)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/main.py", line 8, in <module>
+    from .routers import catalog, inventory, pos, customers, reports
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/routers/catalog.py", line 8, in <module>
+    from ..models import Product, ProductVariant, InventoryStock, StorageLocation, LocationType, InvoiceItem
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 58, in <module>
+    class Customer(Base):
+    ...<9 lines>...
+        pet_notes = Column(Text, nullable=True)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 67, in Customer
+    pet_birthday = Column(Date, nullable=True)
+                          ^^^^
+NameError: name 'Date' is not defined
+WARNING:  WatchFiles detected changes in 'backend/app/routers/customers.py'. Reloading...
+Process SpawnProcess-13:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 97, in _serve
+    config.load()
+    ~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 511, in load
+    self.loaded_app = self.load_app()
+                      ~~~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 434, in load_app
+    return import_from_string(self.app)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/main.py", line 8, in <module>
+    from .routers import catalog, inventory, pos, customers, reports
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/routers/catalog.py", line 8, in <module>
+    from ..models import Product, ProductVariant, InventoryStock, StorageLocation, LocationType, InvoiceItem
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 58, in <module>
+    class Customer(Base):
+    ...<9 lines>...
+        pet_notes = Column(Text, nullable=True)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 67, in Customer
+    pet_birthday = Column(Date, nullable=True)
+                          ^^^^
+NameError: name 'Date' is not defined
+WARNING:  WatchFiles detected changes in 'backend/app/routers/customers.py'. Reloading...
+Process SpawnProcess-14:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 90, in serve
+    await self._serve(sockets)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/server.py", line 97, in _serve
+    config.load()
+    ~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 511, in load
+    self.loaded_app = self.load_app()
+                      ~~~~~~~~~~~~~^^
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/config.py", line 434, in load_app
+    return import_from_string(self.app)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/venv/lib/python3.14/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/main.py", line 8, in <module>
+    from .routers import catalog, inventory, pos, customers, reports
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/routers/catalog.py", line 8, in <module>
+    from ..models import Product, ProductVariant, InventoryStock, StorageLocation, LocationType, InvoiceItem
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 58, in <module>
+    class Customer(Base):
+    ...<9 lines>...
+        pet_notes = Column(Text, nullable=True)
+  File "/Users/shreyaramprasad/Desktop/WorkWise/WorkWise/grow-my-therapy/app/ai-app-builder/pet-retail-pos/backend/app/models.py", line 67, in Customer
+    pet_birthday = Column(Date, nullable=True)
+                          ^^^^
+NameError: name 'Date' is not defined
+WARNING:  WatchFiles detected changes in 'backend/app/models.py'. Reloading...
+INFO:     Started server process [35154]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/app/models.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35154]
+INFO:     Started server process [35839]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/app/models.py', 'backend/app/main.py', 'backend/app/routers/customers.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35839]
+INFO:     Started server process [56428]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/app/main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [56428]
+INFO:     Started server process [66945]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/app/routers/customers.py'. Reloading...

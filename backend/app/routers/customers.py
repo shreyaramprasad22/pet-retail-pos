@@ -79,7 +79,7 @@ def send_due_birthday_emails(db: Session, reminder_days: int = 7) -> dict:
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
     smtp_user = os.getenv("SMTP_USER", "").strip()
     smtp_pass = os.getenv("SMTP_PASS", "").strip()
-    store_name = os.getenv("STORE_NAME", "YoursWaggly").strip()
+    store_name = os.getenv("STORE_NAME", "Wagtire Global LLP").strip()
 
     if not smtp_user or not smtp_pass:
         return {"sent": 0, "skipped": 0, "configured": False, "message": "SMTP_USER / SMTP_PASS not configured on server"}
