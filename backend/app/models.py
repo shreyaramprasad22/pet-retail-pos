@@ -103,3 +103,19 @@ class HSNTaxRule(Base):
     description = Column(String(150), nullable=True)
     gst_rate = Column(Numeric(5, 2), nullable=False)
     effective_from = Column(String(20), nullable=False)  # YYYY-MM-DD
+
+
+class DiscountCoupon(Base):
+    __tablename__ = "discount_coupons"
+    id = Column(Integer, primary_key=True, index=True)
+    code = Column(String(40), unique=True, index=True, nullable=False)
+    description = Column(String(150), nullable=True)
+    discount_type = Column(String(20), default="PERCENT", nullable=False)  # PERCENT or FLAT
+    discount_value = Column(Numeric(10, 2), nullable=False)
+    min_order_amount = Column(Numeric(10, 2), default=0.00, nullable=False)
+    max_discount_amount = Column(Numeric(10, 2), nullable=True)
+    valid_until = Column(Date, nullable=True)
+    usage_limit = Column(Integer, nullable=True)
+    used_count = Column(Integer, default=0, nullable=False)
+    is_active = Column(Boolean, default=True, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)

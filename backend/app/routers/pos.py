@@ -1,5 +1,5 @@
 from decimal import Decimal
-from datetime import datetime
+from datetime import datetime, date
 import uuid
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from typing import List, Optional
 from ..database import get_db
 from .catalog import get_effective_gst_rate
-from ..models import ProductVariant, InventoryStock, StorageLocation, LocationType, Customer, Invoice, InvoiceItem, PaymentMode
+from ..models import ProductVariant, InventoryStock, StorageLocation, LocationType, Customer, Invoice, InvoiceItem, PaymentMode, DiscountCoupon
 
 router = APIRouter(prefix="/api/v1/pos", tags=["POS & Checkout"])
 STORE_STATE_CODE = "KA"
@@ -20,6 +20,7 @@ class CheckoutRequest(BaseModel):
     customer_id: Optional[int] = None
     items: List[CartItemIn]
     discount_amount: Decimal = Decimal("0.00")
+    coupon_code: Optional[str] = None
     payment_mode: PaymentMode
 
 @router.post("/checkout")
@@ -61,12 +62,34 @@ def process_checkout(payload: CheckoutRequest, db: Session = Depends(get_db)):
                 InvoiceItem(variant_id=variant.id, quantity=item.quantity, unit_price=variant.unit_price, gst_rate=gst_rate, line_total=line_base + line_tax)
             )
 
-        grand_total = max((subtotal + total_cgst + total_sgst + total_igst) - payload.discount_amount, Decimal("0.00"))
+        applied_discount = payload.discount_amount
+        applied_coupon = None
+        if payload.coupon_code and payload.coupon_code.strip():
+            code_clean = payload.coupon_code.strip().upper()
+            applied_coupon = db.query(DiscountCoupon).filter(DiscountCoupon.code == code_clean).first()
+            if not applied_coupon or not applied_coupon.is_active:
+                raise HTTPException(status_code=400, detail=f"Coupon '{code_clean}' is invalid or inactive.")
+            if applied_coupon.valid_until and applied_coupon.valid_until < date.today():
+                raise HTTPException(status_code=400, detail=f"Coupon '{code_clean}' has expired.")
+            if applied_coupon.usage_limit is not None and applied_coupon.used_count >= applied_coupon.usage_limit:
+                raise HTTPException(status_code=400, detail=f"Coupon '{code_clean}' usage limit reached.")
+            if subtotal < applied_coupon.min_order_amount:
+                raise HTTPException(status_code=400, detail=f"Minimum subtotal of ₹{applied_coupon.min_order_amount} required.")
+            if applied_coupon.discount_type == "PERCENT":
+                calc_disc = (subtotal * applied_coupon.discount_value) / Decimal("100.00")
+                if applied_coupon.max_discount_amount is not None and calc_disc > applied_coupon.max_discount_amount:
+                    calc_disc = applied_coupon.max_discount_amount
+            else:
+                calc_disc = applied_coupon.discount_value
+            applied_discount = round(calc_disc, 2)
+            applied_coupon.used_count += 1
+
+        grand_total = max((subtotal + total_cgst + total_sgst + total_igst) - applied_discount, Decimal("0.00"))
         inv_num = f"INV-{datetime.utcnow().strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
         invoice = Invoice(
             invoice_number=inv_num, customer_id=payload.customer_id, subtotal=subtotal,
             cgst_amount=total_cgst, sgst_amount=total_sgst, igst_amount=total_igst,
-            discount_amount=payload.discount_amount, grand_total=grand_total,
+            discount_amount=applied_discount, grand_total=grand_total,
             payment_mode=payload.payment_mode, items=invoice_items_to_create
         )
         db.add(invoice)

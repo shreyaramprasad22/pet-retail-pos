@@ -3,7 +3,7 @@ import axios from "axios";
 import {
   ShoppingCart, Package, Users, BarChart3, Search, Plus, Minus,
   Trash2, CheckCircle2, ArrowRightLeft, CreditCard, Banknote, Smartphone,
-  PawPrint, FolderPlus, Upload, Download, Lock, LogOut
+  PawPrint, FolderPlus, Upload, Download, Lock, LogOut, Tag, Sparkles
 } from "lucide-react";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
@@ -57,6 +57,20 @@ export default function App() {
   const [cart, setCart] = useState([]);
   const [selectedCustomerId, setSelectedCustomerId] = useState("");
   const [discount, setDiscount] = useState(0);
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [couponMsg, setCouponMsg] = useState("");
+  const [coupons, setCoupons] = useState([]);
+  const [newCoupon, setNewCoupon] = useState({
+    code: "",
+    description: "",
+    discount_type: "PERCENT",
+    discount_value: "10",
+    min_order_amount: "0",
+    max_discount_amount: "",
+    valid_until: "",
+    usage_limit: "",
+  });
   const [paymentMode, setPaymentMode] = useState("UPI");
   const [receipt, setReceipt] = useState(null);
   const [error, setError] = useState("");
@@ -98,13 +112,14 @@ export default function App() {
   const [restockForm, setRestockForm] = useState({ quantity: 10, batch_number: "", expiry_date: "" });
 
   const fetchAll = async () => {
-    const [catRes, invRes, custRes, repRes, hsnRes, syncRes] = await Promise.allSettled([
+    const [catRes, invRes, custRes, repRes, hsnRes, syncRes, coupRes] = await Promise.allSettled([
       axios.get(`${API}/catalog/items`),
       axios.get(`${API}/inventory/`),
       axios.get(`${API}/customers/`),
       axios.get(`${API}/reports/summary`),
       axios.get(`${API}/catalog/hsn-rules`),
       axios.get(`${API}/catalog/hsn-rules/sync-status`),
+      axios.get(`${API}/customers/coupons`),
     ]);
     if (catRes.status === "fulfilled") setItems(catRes.value.data);
     if (invRes.status === "fulfilled") setInventory(invRes.value.data);
@@ -112,6 +127,7 @@ export default function App() {
     if (repRes.status === "fulfilled") setReport(repRes.value.data);
     if (hsnRes?.status === "fulfilled") setHsnRules(hsnRes.value.data);
     if (syncRes?.status === "fulfilled") setGstSyncStatus(syncRes.value.data);
+    if (coupRes?.status === "fulfilled") setCoupons(coupRes.value.data);
   };
 
   useEffect(() => {
@@ -229,6 +245,108 @@ export default function App() {
   );
   const grandTotal = Math.max(subtotal + totalTax - Number(discount || 0), 0);
 
+  useEffect(() => {
+    if (!appliedCoupon) return;
+    if (cart.length === 0 || subtotal < Number(appliedCoupon.min_order_amount || 0)) {
+      setAppliedCoupon(null);
+      setDiscount(0);
+      setCouponMsg(cart.length === 0 ? "" : `Coupon ${appliedCoupon.code} removed (min subtotal ₹${appliedCoupon.min_order_amount})`);
+      return;
+    }
+    let calc = 0;
+    if (appliedCoupon.discount_type === "PERCENT") {
+      calc = (subtotal * Number(appliedCoupon.discount_value)) / 100;
+      if (appliedCoupon.max_discount_amount != null && calc > Number(appliedCoupon.max_discount_amount)) {
+        calc = Number(appliedCoupon.max_discount_amount);
+      }
+    } else {
+      calc = Number(appliedCoupon.discount_value);
+    }
+    setDiscount(Math.min(Number(calc.toFixed(2)), subtotal + totalTax));
+  }, [subtotal, totalTax, appliedCoupon, cart.length]);
+
+  const handleApplyCoupon = async (codeOverride = null) => {
+    const codeToTry = (codeOverride ?? couponInput).trim().toUpperCase();
+    if (!codeToTry) return;
+    if (cart.length === 0) {
+      setCouponMsg("Add items to the bill first before applying a coupon.");
+      return;
+    }
+    setCouponMsg("");
+    try {
+      const res = await axios.post(`${API}/customers/coupons/validate`, {
+        code: codeToTry,
+        subtotal,
+        tax_amount: totalTax,
+      });
+      const fullCoupon = coupons.find((c) => c.code === res.data.code) || res.data;
+      setAppliedCoupon(fullCoupon);
+      setCouponInput(res.data.code);
+      setDiscount(res.data.discount_amount);
+      setCouponMsg(`Applied ${res.data.code}: -₹${Number(res.data.discount_amount).toFixed(2)}`);
+    } catch (err) {
+      setAppliedCoupon(null);
+      setCouponMsg(formatApiError(err, "Invalid coupon code."));
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponInput("");
+    setCouponMsg("");
+    setDiscount(0);
+  };
+
+  const handleCreateCoupon = async (e) => {
+    e.preventDefault();
+    try {
+      const payload = {
+        code: newCoupon.code.trim().toUpperCase() || null,
+        description: newCoupon.description.trim() || null,
+        discount_type: newCoupon.discount_type,
+        discount_value: Number(newCoupon.discount_value),
+        min_order_amount: Number(newCoupon.min_order_amount || 0),
+        max_discount_amount: newCoupon.max_discount_amount ? Number(newCoupon.max_discount_amount) : null,
+        valid_until: newCoupon.valid_until || null,
+        usage_limit: newCoupon.usage_limit ? Number(newCoupon.usage_limit) : null,
+      };
+      const res = await axios.post(`${API}/customers/coupons`, payload);
+      setNewCoupon({
+        code: "",
+        description: "",
+        discount_type: "PERCENT",
+        discount_value: "10",
+        min_order_amount: "0",
+        max_discount_amount: "",
+        valid_until: "",
+        usage_limit: "",
+      });
+      fetchAll();
+      alert(`Coupon ${res.data.code} created!`);
+    } catch (err) {
+      alert(formatApiError(err, "Failed to create coupon."));
+    }
+  };
+
+  const handleToggleCoupon = async (couponId) => {
+    try {
+      await axios.patch(`${API}/customers/coupons/${couponId}/toggle`);
+      fetchAll();
+    } catch (err) {
+      alert(formatApiError(err, "Failed to update coupon."));
+    }
+  };
+
+  const handleDeleteCoupon = async (couponId) => {
+    if (!window.confirm("Delete this coupon code?")) return;
+    try {
+      await axios.delete(`${API}/customers/coupons/${couponId}`);
+      fetchAll();
+    } catch (err) {
+      alert(formatApiError(err, "Failed to delete coupon."));
+    }
+  };
+
   const handleCheckout = async () => {
     setError("");
     try {
@@ -236,12 +354,16 @@ export default function App() {
         customer_id: selectedCustomerId ? Number(selectedCustomerId) : null,
         items: cart.map((c) => ({ variant_id: c.variant_id, quantity: c.quantity })),
         discount_amount: Number(discount || 0),
+        coupon_code: appliedCoupon ? appliedCoupon.code : null,
         payment_mode: paymentMode,
       };
       const res = await axios.post(`${API}/pos/checkout`, payload);
       setReceipt(res.data);
       setCart([]);
       setDiscount(0);
+      setAppliedCoupon(null);
+      setCouponInput("");
+      setCouponMsg("");
       fetchAll();
     } catch (err) {
       setError(formatApiError(err, "Checkout failed."));
@@ -865,14 +987,82 @@ export default function App() {
                   <span>GST (CGST + SGST / IGST)</span>
                   <span>₹{totalTax.toFixed(2)}</span>
                 </div>
+                <div className="pt-1">
+                  <div className="flex items-center gap-1.5">
+                    <div className="relative flex-1">
+                      <Tag className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Promo / Coupon Code"
+                        value={couponInput}
+                        disabled={Boolean(appliedCoupon)}
+                        onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            handleApplyCoupon();
+                          }
+                        }}
+                        className="w-full pl-8 pr-2 py-1.5 border border-slate-200 rounded-lg text-xs uppercase font-medium bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-500"
+                      />
+                    </div>
+                    {appliedCoupon ? (
+                      <button
+                        type="button"
+                        onClick={handleRemoveCoupon}
+                        className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 hover:bg-rose-200"
+                      >
+                        Remove
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleApplyCoupon()}
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800"
+                      >
+                        Apply
+                      </button>
+                    )}
+                  </div>
+                  {coupons.filter((c) => c.is_active).length > 0 && !appliedCoupon && (
+                    <div className="flex flex-wrap gap-1 mt-1.5">
+                      {coupons.filter((c) => c.is_active).slice(0, 4).map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => handleApplyCoupon(c.code)}
+                          className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
+                        >
+                          {c.code} ({c.discount_type === "PERCENT" ? `${c.discount_value}%` : `₹${c.discount_value}`})
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {couponMsg && (
+                    <p className={`text-[11px] mt-1 font-medium ${appliedCoupon ? "text-emerald-600" : "text-rose-600"}`}>
+                      {couponMsg}
+                    </p>
+                  )}
+                </div>
+
                 <div className="flex justify-between items-center text-slate-600">
-                  <span>Discount (₹)</span>
+                  <span className="flex items-center gap-1.5">
+                    Discount (₹)
+                    {appliedCoupon && (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                        AUTO: {appliedCoupon.code}
+                      </span>
+                    )}
+                  </span>
                   <input
                     type="number"
                     min="0"
                     value={discount}
+                    readOnly={Boolean(appliedCoupon)}
                     onChange={(e) => setDiscount(e.target.value)}
-                    className="w-20 text-right border rounded px-2 py-0.5 text-sm"
+                    className={`w-24 text-right border rounded px-2 py-0.5 text-sm font-semibold ${
+                      appliedCoupon ? "bg-emerald-50 border-emerald-200 text-emerald-700" : ""
+                    }`}
                   />
                 </div>
                 <div className="flex justify-between font-bold text-lg text-slate-900 pt-2 border-t">
@@ -1575,6 +1765,204 @@ export default function App() {
       {/* TAB 4: CUSTOMERS & LOYALTY */}
       {activeTab === "customers" && (
         <main className="max-w-5xl w-full mx-auto p-3 sm:p-6 space-y-4 sm:space-y-6">
+          {/* DISCOUNT & COUPON MANAGEMENT PANEL */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Tag className="w-5 h-5 text-amber-500" />
+                  <h2 className="font-bold text-base sm:text-lg text-slate-900">
+                    Discount & Coupon Management
+                  </h2>
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white">
+                    {coupons.filter((c) => c.is_active).length} Active
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Create promo codes or auto-generate loyalty coupons—applying a code in POS automatically calculates and deducts the discount.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+                  setNewCoupon({ ...newCoupon, code: `WAGTIRE-${rand}` });
+                }}
+                className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Auto-Generate Code
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateCoupon} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Coupon Code (or blank to auto)</label>
+                <input
+                  type="text"
+                  placeholder="e.g. WAGTIRE15"
+                  value={newCoupon.code}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, code: e.target.value.toUpperCase() })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs uppercase font-semibold"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Discount Type</label>
+                <select
+                  value={newCoupon.discount_type}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, discount_type: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium"
+                >
+                  <option value="PERCENT">Percentage (%)</option>
+                  <option value="FLAT">Flat Amount (₹)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  {newCoupon.discount_type === "PERCENT" ? "Discount (%)" : "Discount (₹)"}
+                </label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  required
+                  value={newCoupon.discount_value}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, discount_value: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Min Bill Subtotal (₹)</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={newCoupon.min_order_amount}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, min_order_amount: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-600 mb-1">Valid Until (Optional)</label>
+                <input
+                  type="date"
+                  value={newCoupon.valid_until}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, valid_until: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                />
+              </div>
+              <div className="flex flex-col justify-end">
+                <button
+                  type="submit"
+                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition"
+                >
+                  + Create Coupon
+                </button>
+              </div>
+              <div className="sm:col-span-2 lg:col-span-4">
+                <input
+                  type="text"
+                  placeholder="Campaign / Offer Note (e.g. Pet Birthday 15% Treat, First Visit Offer)"
+                  value={newCoupon.description}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, description: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                />
+              </div>
+              <div>
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="Max Cap ₹ (optional)"
+                  value={newCoupon.max_discount_amount}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, max_discount_amount: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                />
+              </div>
+              <div>
+                <input
+                  type="number"
+                  min="1"
+                  placeholder="Usage Limit (optional)"
+                  value={newCoupon.usage_limit}
+                  onChange={(e) => setNewCoupon({ ...newCoupon, usage_limit: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                />
+              </div>
+            </form>
+
+            {coupons.length === 0 ? (
+              <p className="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5">
+                No coupons created yet. Create a coupon above (or leave the code blank to auto-generate one) and apply it during POS checkout.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                      <th className="py-2 pr-3">Code</th>
+                      <th className="py-2 pr-3">Discount</th>
+                      <th className="py-2 pr-3">Rules</th>
+                      <th className="py-2 pr-3">Used</th>
+                      <th className="py-2 pr-3">Status</th>
+                      <th className="py-2 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {coupons.map((c) => (
+                      <tr key={c.id} className="hover:bg-slate-50">
+                        <td className="py-2.5 pr-3">
+                          <span className="font-mono font-bold text-slate-900 bg-amber-100/80 border border-amber-200 px-2 py-0.5 rounded">
+                            {c.code}
+                          </span>
+                          {c.description && <p className="text-[11px] text-slate-500 mt-0.5">{c.description}</p>}
+                        </td>
+                        <td className="py-2.5 pr-3 font-semibold text-emerald-700">
+                          {c.discount_type === "PERCENT" ? `${c.discount_value}% OFF` : `₹${c.discount_value} FLAT OFF`}
+                          {c.max_discount_amount != null && (
+                            <span className="block text-[10px] text-slate-500 font-normal">
+                              Max ₹{c.max_discount_amount}
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-2.5 pr-3 text-slate-600">
+                          <div>Min bill: ₹{c.min_order_amount}</div>
+                          {c.valid_until && <div className="text-[11px] text-slate-500">Expires: {c.valid_until}</div>}
+                        </td>
+                        <td className="py-2.5 pr-3 font-medium text-slate-700">
+                          {c.used_count}{c.usage_limit ? ` / ${c.usage_limit}` : ""}
+                        </td>
+                        <td className="py-2.5 pr-3">
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              c.is_active ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+                            }`}
+                          >
+                            {c.is_active ? "Active" : "Paused"}
+                          </span>
+                        </td>
+                        <td className="py-2.5 text-right space-x-2">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleCoupon(c.id)}
+                            className="text-xs font-semibold text-amber-700 hover:underline"
+                          >
+                            {c.is_active ? "Pause" : "Activate"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCoupon(c.id)}
+                            className="text-xs font-semibold text-rose-600 hover:underline"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
           {/* PET BIRTHDAY REMINDERS PANEL */}
           <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4 sm:p-5 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
