@@ -2043,7 +2043,15 @@ export default function App() {
                   const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
                   const petDisplay = petCust.pet_name || "your pet";
                   const waMsg = encodeURIComponent(
-                    `Happy Birthday to ${petDisplay} from Wagtire Global LLP! Drop by our store this week for a special birthday treat.`
+                    `🎂🐾 Happy Bark-day, ${c.pet_name || 'Birthday Paw-star'}! 🐶🎉
+
+Hope your day is filled with extra treats, endless belly rubs, tail-wagging fun and absolutely ZERO bath time! 😂❤️
+
+Stay cute, stay spoiled and keep stealing hearts!
+
+Lots of love,
+Team YoursWaggly 💕
+Love Beyond the Bowl! 🐾x`
                   );
                   return (
                     <div
