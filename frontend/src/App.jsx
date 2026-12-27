@@ -2088,7 +2088,7 @@ Love Beyond the Bowl! 🐾x`
 
                       {waPhone && (
                         <a
-                          href={`https://wa.me/${waPhone}?text=${waMsg}`}
+                          href={`https://api.whatsapp.com/send?phone=${waPhone}&text=${waMsg}`}
                           target="_blank"
                           rel="noreferrer"
                           className="mt-1 inline-flex items-center justify-center text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 px-3 rounded-lg transition"
@@ -2227,7 +2227,7 @@ Love Beyond the Bowl! 🐾x`
                       <td className="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
                         {c.phone && (
                           <a
-                            href={`https://wa.me/${(() => { const d = (c.phone || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; })()}?text=${encodeURIComponent(`🎂🐾 Happy Bark-day, ${c.pet_name || "Birthday Paw-star"}! 🐶🎉\n\nHope your day is filled with extra treats, endless belly rubs, tail-wagging fun and absolutely ZERO bath time! 😂❤️\n\nStay cute, stay spoiled and keep stealing hearts!\n\nLots of love,\nTeam YoursWaggly 💕\nLove Beyond the Bowl! 🐾x`)}`}
+                            href={`https://api.whatsapp.com/send?phone=${(() => { const d = (c.phone || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; })()}&text=${encodeURIComponent(`🎂🐾 Happy Bark-day, ${c.pet_name || "Birthday Paw-star"}! 🐶🎉\n\nHope your day is filled with extra treats, endless belly rubs, tail-wagging fun and absolutely ZERO bath time! 😂❤️\n\nStay cute, stay spoiled and keep stealing hearts!\n\nLots of love,\nTeam YoursWaggly 💕\nLove Beyond the Bowl! 🐾x`)}`}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded"
