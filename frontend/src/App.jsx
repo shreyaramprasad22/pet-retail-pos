@@ -2043,7 +2043,7 @@ export default function App() {
                   const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
                   const petDisplay = petCust.pet_name || "your pet";
                   const waMsg = encodeURIComponent(
-                    `🎂🐾 Happy Bark-day, ${c.pet_name || 'Birthday Paw-star'}! 🐶🎉
+                    `🎂🐾 Happy Bark-day, ${petCust.pet_name || 'Birthday Paw-star'}! 🐶🎉
 
 Hope your day is filled with extra treats, endless belly rubs, tail-wagging fun and absolutely ZERO bath time! 😂❤️
 
