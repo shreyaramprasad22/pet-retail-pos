@@ -2217,6 +2217,16 @@ export default function App() {
                       <td className="py-3 px-4 font-bold text-amber-600">{c.loyalty_points} pts</td>
                       <td className="py-3 px-4">₹{Number(c.lifetime_value).toFixed(2)}</td>
                       <td className="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+                        {c.phone && (
+                          <a
+                            href={`https://wa.me/${(() => { const d = (c.phone || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; })()}?text=${encodeURIComponent(`Hi ${c.name}, greetings from Wagtire Global LLP!${c.pet_name ? ` Hope ${c.pet_name} is doing great.` : ""}`)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded"
+                          >
+                            WhatsApp
+                          </a>
+                        )}
                         <button
                           onClick={() => startEditingCustomer(c)}
                           className="text-xs font-medium text-slate-700 hover:text-slate-950 border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded"
