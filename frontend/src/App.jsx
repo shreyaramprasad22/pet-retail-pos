@@ -156,7 +156,7 @@ export default function App() {
     const checkAuth = async () => {
       try {
         const savedPw = localStorage.getItem("yw_admin_password") || "";
-        const res = await axios.post(`${API}/auth/verify`, { password: savedPw }, { timeout: 8000 });
+        const res = await axios.post(`${API}/auth/verify`, { password: savedPw }, { timeout: 45000 });
         if (res.data?.authenticated) {
           setIsUnlocked(true);
           fetchAll();
@@ -186,7 +186,7 @@ export default function App() {
     setLoginError("");
     setLoginLoading(true);
     try {
-      const res = await axios.post(`${API}/auth/verify`, { password: loginInput }, { timeout: 8000 });
+      const res = await axios.post(`${API}/auth/verify`, { password: loginInput }, { timeout: 45000 });
       if (res.data?.authenticated) {
         localStorage.setItem("yw_admin_password", loginInput);
         setAdminPassword(loginInput);
