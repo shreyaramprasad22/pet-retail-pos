@@ -34,6 +34,7 @@ export default function App() {
   const [authChecking, setAuthChecking] = useState(true);
   const [loginInput, setLoginInput] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [loginLoading, setLoginLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("catalog");
   const [editingCustId, setEditingCustId] = useState(null);
   const [editCustForm, setEditCustForm] = useState({ name: "", phone: "", email: "", state_code: "KA", pet_name: "", pet_birthday: "", pet_notes: "" });
@@ -183,8 +184,9 @@ export default function App() {
   const handleAdminLogin = async (e) => {
     e.preventDefault();
     setLoginError("");
+    setLoginLoading(true);
     try {
-      const res = await axios.post(`${API}/auth/verify`, { password: loginInput });
+      const res = await axios.post(`${API}/auth/verify`, { password: loginInput }, { timeout: 8000 });
       if (res.data?.authenticated) {
         localStorage.setItem("yw_admin_password", loginInput);
         setAdminPassword(loginInput);
@@ -193,7 +195,13 @@ export default function App() {
         fetchAll();
       }
     } catch (err) {
-      setLoginError(formatApiError(err, "Incorrect admin password."));
+      if (err.code === "ECONNABORTED") {
+        setLoginError("Server is waking up or unreachable. Please try again in a few seconds.");
+      } else {
+        setLoginError(formatApiError(err, "Incorrect admin password."));
+      }
+    } finally {
+      setLoginLoading(false);
     }
   };
 
@@ -715,9 +723,10 @@ export default function App() {
 
             <button
               type="submit"
-              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-lg text-sm transition"
+              disabled={loginLoading}
+              className="w-full bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-semibold py-2.5 rounded-lg text-sm transition"
             >
-              Unlock Terminal
+              {loginLoading ? "Unlocking..." : "Unlock Terminal"}
             </button>
           </form>
         </div>
