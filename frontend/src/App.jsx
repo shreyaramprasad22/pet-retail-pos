@@ -155,14 +155,17 @@ export default function App() {
     const checkAuth = async () => {
       try {
         const savedPw = localStorage.getItem("yw_admin_password") || "";
-        const res = await axios.post(`${API}/auth/verify`, { password: savedPw });
+        const res = await axios.post(`${API}/auth/verify`, { password: savedPw }, { timeout: 8000 });
         if (res.data?.authenticated) {
           setIsUnlocked(true);
           fetchAll();
         }
-      } catch {
-        localStorage.removeItem("yw_admin_password");
-        setAdminPassword("");
+      } catch (err) {
+        const status = err?.response?.status;
+        if (status === 401 || status === 403) {
+          localStorage.removeItem("yw_admin_password");
+          setAdminPassword("");
+        }
         setIsUnlocked(false);
       } finally {
         setAuthChecking(false);
