@@ -849,6 +849,23 @@ export default function App() {
                   placeholder="Scan barcode or search SKU, brand, pet food variant..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      const q = search.trim().toLowerCase();
+                      if (!q) return;
+                      const exact = items.find(
+                        (i) =>
+                          (i.barcode && i.barcode.toLowerCase() === q) ||
+                          (i.sku && i.sku.toLowerCase() === q)
+                      );
+                      const match = exact || (filteredItems.length === 1 ? filteredItems[0] : null);
+                      if (match) {
+                        addToCart(match);
+                        setSearch("");
+                      }
+                    }
+                  }}
                   className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
