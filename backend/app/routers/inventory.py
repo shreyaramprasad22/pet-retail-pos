@@ -104,3 +104,32 @@ def update_variant_expiry_alert(variant_id: int, req: VariantAlertRequest, db: S
         variant.expiry_alert_days = req.expiry_alert_days if (req.expiry_alert_days and req.expiry_alert_days > 0) else None
     db.commit()
     return {"status": "updated", "expiry_alert_days": variant.expiry_alert_days}
+
+
+class SetSplitRequest(BaseModel):
+    variant_id: int
+    shop_qty: int
+    warehouse_qty: int
+
+@router.post("/set-split")
+def set_inventory_split(req: SetSplitRequest, db: Session = Depends(get_db)):
+    if req.shop_qty < 0 or req.warehouse_qty < 0:
+        raise HTTPException(status_code=400, detail="Quantities cannot be negative.")
+    floor_stock = (
+        db.query(InventoryStock)
+        .join(StorageLocation)
+        .filter(InventoryStock.variant_id == req.variant_id, StorageLocation.location_type == LocationType.SHOP_FLOOR)
+        .first()
+    )
+    wh_stock = (
+        db.query(InventoryStock)
+        .join(StorageLocation)
+        .filter(InventoryStock.variant_id == req.variant_id, StorageLocation.location_type == LocationType.WAREHOUSE)
+        .first()
+    )
+    if floor_stock:
+        floor_stock.quantity = req.shop_qty
+    if wh_stock:
+        wh_stock.quantity = req.warehouse_qty
+    db.commit()
+    return {"status": "updated", "shop_qty": req.shop_qty, "warehouse_qty": req.warehouse_qty}
