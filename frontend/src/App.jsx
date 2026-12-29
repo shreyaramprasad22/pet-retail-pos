@@ -109,6 +109,8 @@ export default function App() {
   const [gstSyncStatus, setGstSyncStatus] = useState(null);
   const [newHsn, setNewHsn] = useState({ hsn_code: "", description: "Dog & Cat Food (Preparations used in animal feeding)", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
   const [selectedVariantIds, setSelectedVariantIds] = useState([]);
+  const [splitEdits, setSplitEdits] = useState({});
+  const [splitErrors, setSplitErrors] = useState({});
   const [restockTarget, setRestockTarget] = useState(null);
   const [restockForm, setRestockForm] = useState({ quantity: 10, batch_number: "", expiry_date: "" });
 
@@ -1559,7 +1561,7 @@ export default function App() {
                       </button>
                     </td>
                   </tr>
-                ))}
+                );})
               </tbody>
             </table></div>
           </div>
@@ -1694,29 +1696,55 @@ export default function App() {
                 <tr>
                   <th className="py-3 px-4">SKU</th>
                   <th className="py-3 px-4">Product Variant</th>
-                  <th className="py-3 px-4">Zone & Bin</th>
                   <th className="py-3 px-4">Batch / Expiry</th>
-                  <th className="py-3 px-4">Stock Qty</th>
+                  <th className="py-3 px-4">Shop Qty</th>
+                  <th className="py-3 px-4">Warehouse Qty</th>
+                  <th className="py-3 px-4">Total / Max</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {inventory.map((row) => (
+                {Object.values(
+                  inventory.reduce((acc, row) => {
+                    const key = row.sku || row.variant_id;
+                    if (!acc[key]) {
+                      acc[key] = {
+                        sku: row.sku,
+                        variant_id: row.variant_id,
+                        variant_name: row.variant_name,
+                        has_expiry: row.has_expiry,
+                        expiry_alert_days: row.expiry_alert_days,
+                        batch_number: row.batch_number,
+                        expiry_date: row.expiry_date,
+                        reorder_level: row.reorder_level,
+                        shopRow: null,
+                        warehouseRow: null,
+                        totalRemaining: 0,
+                      };
+                    }
+                    if (row.location_type === "SHOP_FLOOR") {
+                      acc[key].shopRow = row;
+                    } else {
+                      acc[key].warehouseRow = row;
+                    }
+                    acc[key].totalRemaining += Number(row.quantity || 0);
+                    return acc;
+                  }, {})
+                ).map((group) => {
+                  const row = group.shopRow || group.warehouseRow;
+                  const edit = splitEdits[group.sku] || {
+                    shop: group.shopRow ? Number(group.shopRow.quantity || 0) : 0,
+                    warehouse: group.warehouseRow ? Number(group.warehouseRow.quantity || 0) : 0,
+                    received: 0,
+                  };
+                  const maxAllowed = group.totalRemaining + Number(edit.received || 0);
+                  const currentSum = Number(edit.shop || 0) + Number(edit.warehouse || 0);
+                  const isOverLimit = currentSum > maxAllowed;
+                  return (
                   <tr key={row.id}>
                     <td className="py-3 px-4 font-mono text-xs">{row.sku}</td>
                     <td className="py-3 px-4 font-medium">{row.variant_name}</td>
-                    <td className="py-3 px-4">
-                      <span
-                        className={`px-2 py-0.5 rounded text-xs font-semibold mr-2 ${
-                          row.location_type === "SHOP_FLOOR"
-                            ? "bg-blue-50 text-blue-700"
-                            : "bg-purple-50 text-purple-700"
-                        }`}
-                      >
-                        {row.location_type}
-                      </span>
-                      <span className="font-mono text-xs text-slate-500">{row.bin}</span>
-                    </td>
+
                     <td className="py-3 px-4 text-xs">
                       {row.has_expiry === false ? (
                         <div className="flex items-center gap-2">
@@ -1775,13 +1803,63 @@ export default function App() {
                       )}
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`font-bold ${row.quantity <= row.reorder_level ? "text-rose-600" : "text-slate-900"}`}>
-                        {row.quantity}
-                      </span>
-                      {row.quantity <= row.reorder_level && (
-                        <span className="ml-1.5 text-[10px] font-semibold bg-rose-50 text-rose-600 px-1.5 py-0.5 rounded">
-                          LOW
-                        </span>
+                      <input
+                        type="number"
+                        min="0"
+                        value={edit.shop}
+                        onChange={(e) => {
+                          const val = Math.max(0, Number(e.target.value || 0));
+                          setSplitEdits((prev) => ({
+                            ...prev,
+                            [group.sku]: { ...edit, shop: val },
+                          }));
+                        }}
+                        className={`w-16 px-2 py-1 border rounded text-xs font-bold text-center ${
+                          isOverLimit ? "border-rose-500 bg-rose-50 text-rose-700" : "border-blue-200 bg-blue-50/40 text-blue-800"
+                        }`}
+                      />
+                    </td>
+                    <td className="py-3 px-4">
+                      <input
+                        type="number"
+                        min="0"
+                        value={edit.warehouse}
+                        onChange={(e) => {
+                          const val = Math.max(0, Number(e.target.value || 0));
+                          setSplitEdits((prev) => ({
+                            ...prev,
+                            [group.sku]: { ...edit, warehouse: val },
+                          }));
+                        }}
+                        className={`w-16 px-2 py-1 border rounded text-xs font-bold text-center ${
+                          isOverLimit ? "border-rose-500 bg-rose-50 text-rose-700" : "border-purple-200 bg-purple-50/40 text-purple-800"
+                        }`}
+                      />
+                    </td>
+                    <td className="py-3 px-4 text-xs">
+                      <div className={`font-semibold ${isOverLimit ? "text-rose-600" : "text-slate-700"}`}>
+                        {currentSum} / {maxAllowed}
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        Rem: {group.totalRemaining} + Rec:{" "}
+                        <input
+                          type="number"
+                          min="0"
+                          value={edit.received}
+                          onChange={(e) => {
+                            const val = Math.max(0, Number(e.target.value || 0));
+                            setSplitEdits((prev) => ({
+                              ...prev,
+                              [group.sku]: { ...edit, received: val },
+                            }));
+                          }}
+                          className="w-10 px-1 border border-slate-200 rounded text-[10px] text-center"
+                        />
+                      </div>
+                      {isOverLimit && (
+                        <div className="text-[10px] font-semibold text-rose-600 mt-0.5">
+                          Exceeds remaining + received ({maxAllowed})!
+                        </div>
                       )}
                     </td>
                     <td className="py-3 px-4 text-right space-x-2">
