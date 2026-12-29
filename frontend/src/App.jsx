@@ -1023,33 +1023,46 @@ export default function App() {
                       />
                     </div>
                   </div>
-                  <input
-                    list="pet-breeds"
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
                       placeholder="Pet Breed / Notes (e.g. Shih Tzu puppy)"
-                    value={newCust.pet_notes}
-                    onChange={(e) => setNewCust({ ...newCust, pet_notes: e.target.value })}
-                    className="w-full p-2 rounded border bg-white"
-                  />
-                    <datalist id="pet-breeds">
-                      {/* Dogs */}
-                      <option value="Indie" />
-                      <option value="Indian Spitz" />
-                      <option value="GSD" />
-                      <option value="Golden Retriever" />
-                      <option value="Poodle" />
-                      <option value="Pug" />
-                      <option value="Shih Tzu" />
-                      <option value="Lab" />
-                      <option value="Beagle" />
-                      <option value="Pomeranian" />
-                      {/* Cats */}
-                      <option value="Persian" />
-                      <option value="Himalayan" />
-                      <option value="Bengal Cat" />
-                      <option value="Siamese" />
-                      <option value="Ragdoll" />
-                      <option value="Maine Coon" />
-                    </datalist>
+                      value={newCust.pet_notes}
+                      onChange={(e) => setNewCust({ ...newCust, pet_notes: e.target.value })}
+                      className="w-full p-2 rounded border bg-white"
+                    />
+                    <select
+                      value=""
+                      onChange={(e) => {
+                        if (e.target.value) {
+                          setNewCust({ ...newCust, pet_notes: e.target.value });
+                        }
+                      }}
+                      className="w-full p-2 rounded border bg-white text-slate-700"
+                    >
+                      <option value="">Select Breed ▾</option>
+                      <optgroup label="Dogs">
+                        <option value="Indie">Indie</option>
+                        <option value="Indian Spitz">Indian Spitz</option>
+                        <option value="GSD">GSD</option>
+                        <option value="Golden Retriever">Golden Retriever</option>
+                        <option value="Poodle">Poodle</option>
+                        <option value="Pug">Pug</option>
+                        <option value="Shih Tzu">Shih Tzu</option>
+                        <option value="Lab">Lab</option>
+                        <option value="Beagle">Beagle</option>
+                        <option value="Pomeranian">Pomeranian</option>
+                      </optgroup>
+                      <optgroup label="Cats">
+                        <option value="Persian">Persian</option>
+                        <option value="Himalayan">Himalayan</option>
+                        <option value="Bengal Cat">Bengal Cat</option>
+                        <option value="Siamese">Siamese</option>
+                        <option value="Ragdoll">Ragdoll</option>
+                        <option value="Maine Coon">Maine Coon</option>
+                      </optgroup>
+                    </select>
+                  </div>
                   <button type="submit" className="w-full bg-slate-900 text-white py-1.5 rounded font-medium">
                     Save & Attach Customer
                   </button>
