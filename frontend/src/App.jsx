@@ -110,6 +110,7 @@ export default function App() {
   const [newHsn, setNewHsn] = useState({ hsn_code: "", description: "Dog & Cat Food (Preparations used in animal feeding)", gst_rate: "18", effective_from: new Date().toISOString().slice(0, 10) });
   const [selectedVariantIds, setSelectedVariantIds] = useState([]);
   const [splitEdits, setSplitEdits] = useState({});
+  const [highlightedSku, setHighlightedSku] = useState(null);
   const [splitErrors, setSplitErrors] = useState({});
   const [restockTarget, setRestockTarget] = useState(null);
   const [restockForm, setRestockForm] = useState({ quantity: 10, batch_number: "", expiry_date: "" });
@@ -1604,12 +1605,29 @@ export default function App() {
           </div>
 
           {inventory.some((r) => r.quantity <= r.reorder_level || isExpiringSoon(r.expiry_date, r.expiry_alert_days)) && (
-            <div className="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl text-xs font-medium flex flex-wrap gap-4">
+            <div
+              onClick={() => {
+                const target =
+                  inventory.find((r) => r.quantity <= r.reorder_level) ||
+                  inventory.find((r) => isExpiringSoon(r.expiry_date, r.expiry_alert_days));
+                if (!target) return;
+                const sku = target.sku || target.variant_id;
+                setHighlightedSku(sku);
+                const el = document.getElementById(`inv-row-${sku}`);
+                if (el) {
+                  el.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+                setTimeout(() => setHighlightedSku(null), 2500);
+              }}
+              className="bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl text-xs font-medium flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors"
+              title="Click to jump to the low-stock item"
+            >
               <span>
                 <strong>Attention Needed:</strong>{" "}
                 {inventory.filter((r) => r.quantity <= r.reorder_level).length} bin(s) at or below reorder level •{" "}
                 {inventory.filter((r) => isExpiringSoon(r.expiry_date, r.expiry_alert_days)).length} batch(es) expiring within {expiryAlertDays} days.
               </span>
+              <span className="text-[11px] font-semibold underline">Jump to item →</span>
             </div>
           )}
 
@@ -1741,7 +1759,11 @@ export default function App() {
                   const currentSum = Number(edit.shop || 0) + Number(edit.warehouse || 0);
                   const isOverLimit = currentSum > maxAllowed;
                   return (
-                  <tr key={row.id}>
+                  <tr
+                    key={row.id}
+                    id={`inv-row-${group.sku}`}
+                    className={highlightedSku === group.sku ? "bg-rose-50 ring-2 ring-inset ring-rose-400 transition-colors" : "transition-colors"}
+                  >
                     <td className="py-3 px-4 font-mono text-xs">{row.sku}</td>
                     <td className="py-3 px-4 font-medium">{row.variant_name}</td>
 
