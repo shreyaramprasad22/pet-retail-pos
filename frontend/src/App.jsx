@@ -1561,7 +1561,7 @@ export default function App() {
                       </button>
                     </td>
                   </tr>
-                );})
+                ))}
               </tbody>
             </table></div>
           </div>
@@ -1882,7 +1882,7 @@ export default function App() {
                       )}
                     </td>
                   </tr>
-                ))}
+                );})}
               </tbody>
             </table></div>
           </div>
