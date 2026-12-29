@@ -181,6 +181,25 @@ export default function App() {
     };
   }, []);
 
+  
+  const handleDownloadPdf = async (invoiceNumber) => {
+    try {
+      const res = await axios.get(`${API}/reports/invoice/${invoiceNumber}/pdf`, {
+        responseType: "blob",
+      });
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `${invoiceNumber}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      alert("Failed to download PDF. Please make sure you are logged in and the server is awake.");
+    }
+  };
+
   const handleAdminLogin = async (e) => {
     e.preventDefault();
     setLoginError("");
@@ -1149,8 +1168,7 @@ export default function App() {
                   <div className="flex items-center justify-between pt-1">
                     <p className="font-bold">Total Paid: ₹{receipt.grand_total.toFixed(2)}</p>
                     <a
-                      href={`${API}/reports/invoice/${receipt.invoice_number}/pdf`}
-                      target="_blank"
+                      href="#download-pdf" onClick={(e) => { e.preventDefault(); handleDownloadPdf(receipt.invoice_number); }}
                       rel="noreferrer"
                       className="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-2.5 py-1 rounded text-[11px]"
                     >
@@ -2330,8 +2348,7 @@ Love Beyond the Bowl! 🐾x`
                     <td className="py-3 px-4 text-slate-500 text-xs">{inv.created_at}</td>
                     <td className="py-3 px-4 text-right">
                       <a
-                        href={`${API}/reports/invoice/${inv.invoice_number}/pdf`}
-                        target="_blank"
+                        href="#download-pdf" onClick={(e) => { e.preventDefault(); handleDownloadPdf(inv.invoice_number); }}
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-200 mr-2"
                       >
