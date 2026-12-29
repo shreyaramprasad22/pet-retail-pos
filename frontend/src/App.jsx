@@ -1809,9 +1809,10 @@ export default function App() {
                         value={edit.shop}
                         onChange={(e) => {
                           const val = Math.max(0, Number(e.target.value || 0));
+                          const newWarehouse = Math.max(0, maxAllowed - val);
                           setSplitEdits((prev) => ({
                             ...prev,
-                            [group.sku]: { ...edit, shop: val },
+                            [group.sku]: { ...edit, shop: val, warehouse: newWarehouse },
                           }));
                         }}
                         className={`w-16 px-2 py-1 border rounded text-xs font-bold text-center ${
@@ -1826,9 +1827,10 @@ export default function App() {
                         value={edit.warehouse}
                         onChange={(e) => {
                           const val = Math.max(0, Number(e.target.value || 0));
+                          const newShop = Math.max(0, maxAllowed - val);
                           setSplitEdits((prev) => ({
                             ...prev,
-                            [group.sku]: { ...edit, warehouse: val },
+                            [group.sku]: { ...edit, warehouse: val, shop: newShop },
                           }));
                         }}
                         className={`w-16 px-2 py-1 border rounded text-xs font-bold text-center ${
@@ -1872,10 +1874,15 @@ export default function App() {
                       >
                         + Receive
                       </button>
-                      {row.location_type === "WAREHOUSE" && (
+                      {group.warehouseRow && (
                         <button
-                          onClick={() => handleTransferToFloor(row.variant_id)}
-                          className="inline-flex items-center gap-1.5 text-xs bg-slate-900 hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg"
+                          onClick={() => handleTransferToFloor(group.warehouseRow.variant_id)}
+                          disabled={edit.warehouse < 5}
+                          className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg ${
+                            edit.warehouse < 5
+                              ? "bg-slate-200 text-slate-400 cursor-not-allowed"
+                              : "bg-slate-900 hover:bg-slate-700 text-white"
+                          }`}
                         >
                           <ArrowRightLeft className="w-3.5 h-3.5" /> Floor (+5)
                         </button>
