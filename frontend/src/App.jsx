@@ -111,6 +111,7 @@ export default function App() {
   const [selectedVariantIds, setSelectedVariantIds] = useState([]);
   const [splitEdits, setSplitEdits] = useState({});
   const [highlightedSku, setHighlightedSku] = useState(null);
+  const [cashReceived, setCashReceived] = useState("");
   const [splitErrors, setSplitErrors] = useState({});
   const [restockTarget, setRestockTarget] = useState(null);
   const [restockForm, setRestockForm] = useState({ quantity: 10, batch_number: "", expiry_date: "" });
@@ -412,6 +413,7 @@ export default function App() {
       const res = await axios.post(`${API}/pos/checkout`, payload);
       setReceipt(res.data);
       setCart([]);
+      setCashReceived("");
       setDiscount(0);
       setAppliedCoupon(null);
       setCouponInput("");
@@ -1147,6 +1149,37 @@ export default function App() {
                   );
                 })}
               </div>
+
+              {paymentMode === "CASH" && (
+                <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-2 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="font-semibold text-amber-900">Amount Received (₹)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder={grandTotal.toFixed(2)}
+                      value={cashReceived}
+                      onChange={(e) => setCashReceived(e.target.value)}
+                      className="w-28 px-2.5 py-1.5 border border-amber-300 rounded-lg bg-white text-right font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    />
+                  </div>
+                  {cashReceived !== "" && (
+                    <div className="flex items-center justify-between pt-1.5 border-t border-amber-200/80">
+                      <span className="font-semibold text-slate-700">
+                        {Number(cashReceived) >= grandTotal ? "Change to Return" : "Short by"}
+                      </span>
+                      <span
+                        className={`text-sm font-bold ${
+                          Number(cashReceived) >= grandTotal ? "text-emerald-700" : "text-rose-600"
+                        }`}
+                      >
+                        ₹{Math.abs(Number(cashReceived) - grandTotal).toFixed(2)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {error && <p className="text-xs text-rose-600 font-medium">{error}</p>}
 
