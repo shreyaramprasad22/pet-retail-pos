@@ -451,6 +451,24 @@ export default function App() {
     return diffDays <= threshold;
   };
 
+  const handleSaveSplit = async (group, shopQty, warehouseQty) => {
+    try {
+      await axios.post(`${API}/inventory/set-split`, {
+        variant_id: (group.shopRow || group.warehouseRow).variant_id,
+        shop_qty: shopQty,
+        warehouse_qty: warehouseQty,
+      });
+      setSplitEdits((prev) => {
+        const next = { ...prev };
+        delete next[group.sku];
+        return next;
+      });
+      await fetchAll();
+    } catch (e) {
+      setError(e.response?.data?.detail || "Failed to save stock split.");
+    }
+  };
+
   const handleTransferToFloor = async (variant_id) => {
     try {
       await axios.post(`${API}/inventory/transfer-to-floor`, { variant_id, quantity: 5 });
@@ -1929,6 +1947,21 @@ export default function App() {
                       >
                         + Receive
                       </button>
+                      {splitEdits[group.sku] &&
+                        (edit.shop !== (group.shopRow?.quantity ?? 0) ||
+                          edit.warehouse !== (group.warehouseRow?.quantity ?? 0)) && (
+                          <button
+                            onClick={() => handleSaveSplit(group, edit.shop, edit.warehouse)}
+                            disabled={edit.shop + edit.warehouse > maxAllowed}
+                            className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg ${
+                              edit.shop + edit.warehouse > maxAllowed
+                                ? "bg-slate-200 text-slate-400 cursor-not-allowed"
+                                : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                            }`}
+                          >
+                            Save
+                          </button>
+                        )}
                       {group.warehouseRow && (
                         <button
                           onClick={() => handleTransferToFloor(group.warehouseRow.variant_id)}
