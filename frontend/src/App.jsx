@@ -1024,11 +1024,32 @@ export default function App() {
                     </div>
                   </div>
                   <input
-                    placeholder="Pet Breed / Notes (e.g. Shih Tzu puppy)"
+                    list="pet-breeds"
+                      placeholder="Pet Breed / Notes (e.g. Shih Tzu puppy)"
                     value={newCust.pet_notes}
                     onChange={(e) => setNewCust({ ...newCust, pet_notes: e.target.value })}
                     className="w-full p-2 rounded border bg-white"
                   />
+                    <datalist id="pet-breeds">
+                      {/* Dogs */}
+                      <option value="Indie" />
+                      <option value="Indian Spitz" />
+                      <option value="GSD" />
+                      <option value="Golden Retriever" />
+                      <option value="Poodle" />
+                      <option value="Pug" />
+                      <option value="Shih Tzu" />
+                      <option value="Lab" />
+                      <option value="Beagle" />
+                      <option value="Pomeranian" />
+                      {/* Cats */}
+                      <option value="Persian" />
+                      <option value="Himalayan" />
+                      <option value="Bengal Cat" />
+                      <option value="Siamese" />
+                      <option value="Ragdoll" />
+                      <option value="Maine Coon" />
+                    </datalist>
                   <button type="submit" className="w-full bg-slate-900 text-white py-1.5 rounded font-medium">
                     Save & Attach Customer
                   </button>
