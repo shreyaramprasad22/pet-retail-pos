@@ -1277,13 +1277,20 @@ export default function App() {
                         type="button"
                         onClick={() => {
                           const cust = customers.find((c) => String(c.id) === String(receipt.customer_id || selectedCustomerId));
-                          const rawPhone = (cust?.phone || "").replace(/\D/g, "");
+                          let rawPhone = (cust?.phone || "").replace(/\D/g, "");
+                          if (!rawPhone) {
+                            const entered = window.prompt("Enter customer's 10-digit WhatsApp number:");
+                            if (!entered) return;
+                            rawPhone = entered.replace(/\D/g, "");
+                          }
+                          if (rawPhone.length < 10) {
+                            alert("Please enter a valid 10-digit phone number.");
+                            return;
+                          }
                           const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
                           const billUrl = `${API}/reports/invoice/${receipt.invoice_number}/pdf`;
                           const msg = `Dear Customer,\nThank you for shopping at YoursWaggly. As part of our green initiative, your digital bill awaits: ${billUrl}\nHappy Shopping.`;
-                          const waUrl = phone
-                            ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-                            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                          const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
                           window.open(waUrl, "_blank", "noopener,noreferrer");
                         }}
                         className="bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 rounded text-[11px]"
