@@ -36,7 +36,8 @@ app.add_middleware(
 
 @app.middleware("http")
 async def require_admin_password(request: Request, call_next):
-    if request.method == "OPTIONS" or request.url.path in ("/", "/docs", "/openapi.json", "/redoc", "/api/v1/auth/verify"):
+    is_public_invoice_pdf = request.method == "GET" and "/reports/invoice/" in request.url.path and request.url.path.endswith("/pdf")
+    if request.method == "OPTIONS" or is_public_invoice_pdf or request.url.path in ("/", "/docs", "/openapi.json", "/redoc", "/api/v1/auth/verify"):
         return await call_next(request)
     admin_pw = os.getenv("ADMIN_PASSWORD", "").strip()
     if admin_pw:
