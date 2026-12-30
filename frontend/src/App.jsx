@@ -1270,15 +1270,34 @@ export default function App() {
                     Base: ₹{receipt.subtotal.toFixed(2)} | CGST: ₹{receipt.cgst.toFixed(2)} | SGST: ₹
                     {receipt.sgst.toFixed(2)} | IGST: ₹{receipt.igst.toFixed(2)}
                   </p>
-                  <div className="flex items-center justify-between pt-1">
+                  <div className="flex items-center justify-between pt-1 gap-2 flex-wrap">
                     <p className="font-bold">Total Paid: ₹{receipt.grand_total.toFixed(2)}</p>
-                    <a
-                      href="#download-pdf" onClick={(e) => { e.preventDefault(); handleDownloadPdf(receipt.invoice_number); }}
-                      rel="noreferrer"
-                      className="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-2.5 py-1 rounded text-[11px]"
-                    >
-                      Download PDF Invoice
-                    </a>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const cust = customers.find((c) => String(c.id) === String(receipt.customer_id || selectedCustomerId));
+                          const rawPhone = (cust?.phone || "").replace(/\D/g, "");
+                          const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+                          const billUrl = `${API}/reports/invoice/${receipt.invoice_number}/pdf`;
+                          const msg = `Dear Customer,\nThank you for shopping at YoursWaggly. As part of our green initiative, your digital bill awaits: ${billUrl}\nHappy Shopping.`;
+                          const waUrl = phone
+                            ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+                            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                          window.open(waUrl, "_blank", "noopener,noreferrer");
+                        }}
+                        className="bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 rounded text-[11px]"
+                      >
+                        Send on WhatsApp
+                      </button>
+                      <a
+                        href="#download-pdf" onClick={(e) => { e.preventDefault(); handleDownloadPdf(receipt.invoice_number); }}
+                        rel="noreferrer"
+                        className="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-2.5 py-1 rounded text-[11px]"
+                      >
+                        Download PDF Invoice
+                      </a>
+                    </div>
                   </div>
                 </div>
               )}
