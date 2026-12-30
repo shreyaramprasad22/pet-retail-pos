@@ -209,5 +209,5 @@ def download_invoice_pdf(invoice_number: str, db: Session = Depends(get_db)):
     return StreamingResponse(
         buffer,
         media_type="application/pdf",
-        headers={"Content-Disposition": f"attachment; filename={inv.invoice_number}.pdf"},
+        headers={"Content-Disposition": f"inline; filename={inv.invoice_number}.pdf"},
     )
