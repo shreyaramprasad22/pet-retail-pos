@@ -1290,7 +1290,7 @@ export default function App() {
                           const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
                           const billUrl = `${API}/reports/invoice/${receipt.invoice_number}/pdf`;
                           const msg = `Dear Customer,\nThank you for shopping at YoursWaggly. As part of our green initiative, your digital bill awaits: ${billUrl}\nHappy Shopping.`;
-                          const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
+                          const waUrl = `https://web.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
                           window.open(waUrl, "_blank", "noopener,noreferrer");
                         }}
                         className="bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 rounded text-[11px]"
