@@ -85,7 +85,21 @@ def process_checkout(payload: CheckoutRequest, db: Session = Depends(get_db)):
             applied_coupon.used_count += 1
 
         grand_total = max((subtotal + total_cgst + total_sgst + total_igst) - applied_discount, Decimal("0.00"))
-        inv_num = f"INV-{datetime.utcnow().strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
+        year = datetime.utcnow().year
+        prefix = f"YW{year}-"
+        last_inv = (
+            db.query(Invoice.invoice_number)
+            .filter(Invoice.invoice_number.like(f"{prefix}%"))
+            .order_by(Invoice.invoice_number.desc())
+            .first()
+        )
+        next_seq = 1
+        if last_inv and last_inv[0]:
+            try:
+                next_seq = int(last_inv[0].split("-")[-1]) + 1
+            except ValueError:
+                next_seq = 1
+        inv_num = f"{prefix}{next_seq:04d}"
         invoice = Invoice(
             invoice_number=inv_num, customer_id=payload.customer_id, subtotal=subtotal,
             cgst_amount=total_cgst, sgst_amount=total_sgst, igst_amount=total_igst,
