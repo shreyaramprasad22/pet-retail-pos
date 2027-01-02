@@ -112,6 +112,7 @@ def send_due_birthday_emails(db: Session, reminder_days: int = 7) -> dict:
         raise RuntimeError("BREVO_API_KEY is not configured")
 
     sender_email = smtp_user or "info@yourswaggly.com"
+    store_name = "YoursWaggly"
     for c, days_left in due:
         pet_label = c.pet_name or "your furry friend"
         when_str = "today" if days_left == 0 else ("tomorrow" if days_left == 1 else f"in {days_left} days")
