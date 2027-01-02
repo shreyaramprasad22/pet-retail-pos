@@ -1,3 +1,4 @@
+import requests
 from datetime import date
 import os
 import smtplib
@@ -106,25 +107,40 @@ def send_due_birthday_emails(db: Session, reminder_days: int = 7) -> dict:
         return {"sent": 0, "skipped": len(candidates), "configured": True, "message": "No new birthday emails due today"}
 
     sent_count = 0
-    with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
-        server.starttls()
-        server.login(smtp_user, smtp_pass)
-        for c, days_left in due:
-            pet_label = c.pet_name or "your furry friend"
-            when_str = "today" if days_left == 0 else ("tomorrow" if days_left == 1 else f"in {days_left} days")
-            msg = EmailMessage()
-            msg["Subject"] = f"Happy Birthday to {pet_label} from {store_name}!"
-            msg["From"] = f"{store_name} <{smtp_user}>"
-            msg["To"] = c.email.strip()
-            msg.set_content(
-                f"Hi {c.name},\n\n"
-                f"Wishing {pet_label} a very Happy Birthday ({when_str}) from all of us at {store_name}!\n"
-                f"Drop by our store this week for a complimentary birthday treat and special loyalty surprise.\n\n"
-                f"Warm wags,\nTeam {store_name}"
-            )
-            server.send_message(msg)
-            c.last_birthday_wish_year = today.year
-            sent_count += 1
+    brevo_api_key = os.getenv("BREVO_API_KEY")
+    if not brevo_api_key:
+        raise RuntimeError("BREVO_API_KEY is not configured")
+
+    sender_email = smtp_user or "info@yourswaggly.com"
+    for c, days_left in due:
+        pet_label = c.pet_name or "your furry friend"
+        when_str = "today" if days_left == 0 else ("tomorrow" if days_left == 1 else f"in {days_left} days")
+        subject = f"Happy Birthday to {pet_label} from {store_name}!"
+        body = (
+            f"Hi {c.name},\n\n"
+            f"Wishing {pet_label} a very Happy Birthday ({when_str}) from all of us at {store_name}!\n"
+            f"Drop by our store this week for a complimentary birthday treat and special loyalty surprise.\n\n"
+            f"Warm wags,\nTeam {store_name}"
+        )
+        resp = requests.post(
+            "https://api.brevo.com/v3/smtp/email",
+            headers={
+                "accept": "application/json",
+                "api-key": brevo_api_key,
+                "content-type": "application/json",
+            },
+            json={
+                "sender": {"name": store_name, "email": sender_email},
+                "to": [{"email": c.email.strip(), "name": c.name}],
+                "subject": subject,
+                "textContent": body,
+            },
+            timeout=15,
+        )
+        if resp.status_code not in (200, 201, 202):
+            raise RuntimeError(f"Brevo API error ({resp.status_code}): {resp.text}")
+        c.last_birthday_wish_year = today.year
+        sent_count += 1
 
     db.commit()
     return {"sent": sent_count, "configured": True, "message": f"Sent {sent_count} birthday email(s)"}
